@@ -230,19 +230,21 @@ Shanghai 201210, China.
 
 这里我们给出一个完全从连续模型的定义和对称性的角度出发来推导BM模型，同时理清BM模型中各种符号规范。
 
-我们做如下规范：在本文中，统一将\(d\)维空间中的积分测度记为\(d \bm{r} \equiv d^{d} \bm{r}\)。在二维系统当中， \(d \bm{r} \equiv d^{2} \bm{r} = d x dy\)
+我们做如下规范：在本文中，统一将\(d\)维空间中的积分测度记为\(d^{d} \bm{r}\)。在二维系统当中， \(d^{2} \bm{r} = d x dy\)
 
 同时，对于任意矢量\(\bm{a} = \left(a_i, a_j, a_k\right)\)
 , 对于矢量其本身采用粗体，而对于矢量在各个方向上的分量不采用粗体进行标记。
 \section{连续模型范式}
 
-我们首先可以通过 Fourier 变换构造一个定义在连续空间上的插值场，使其在格点处重现格点算符。进一步投影到某个低能动量区域后，该插值场成为缓慢变化的包络场；在这一低能和长波条件下，格点求和可以近似为连续积分，并对包络场进行梯度展开，从而得到连续低能模型。
+我们首先利用格点费米子算符的 Fourier 表示，构造定义在连续空间中的插值场，并通过重新归一化建立离散晶格算符与连续场算符之间的关系。随后，在热力学极限下，将离散动量求和改写为连续动量积分。进一步选取低能动量区域，并分离低能展开中心对应的载波相位，从而得到慢变包络场。最后，利用 Poisson 求和公式将离散格点求和改写为连续空间积分，并对包络场进行梯度展开，得到低能连续模型。
 
-紧束缚模型的哈密顿量通常表示为
+\subsection{离散格点费米子算符的傅立叶变换}
+
+考虑一个二维Bravais晶格，其格矢可以表示成\(\bm{R} = n_{1} \bm{a }_{1} + n_{2 } \bm{a }_{2}\)。采用周期性边界条件，假设整个体系包含\(N_{1} \times N_{2}\)个原胞，即\(N = N_{1} N_{2}\)。单个原胞面积为\(A_{\mathrm{uc}} = \left|\bm{a }_{1} \times \bm{a }_{2}\right|\)。因此，整个体系或者样品的实空间面积为\(\mathcal{A } = N A_{\mathrm{uc}}\)。紧束缚模型的哈密顿量通常表示为
 \begin{align}
     \hat{H} = \sum_{\bm{R},\bm{R}^{\prime}} t \left(\bm{R}- \bm{R}^{\prime}\right) \hat{c}^{\dagger}_{\bm{R}} \hat{c}_{\bm{R}^{\prime}},
 \end{align}
-其中\(\bm{R}\)是格矢，可以被表示成\(\bm{R} = n_1 \bm{a}_{1} + n_2 \bm{a}_{2}\)。这里的格点的费米子算符满足反对易关系
+格点费米子算符满足反对易关系
 \begin{align}
 	\left\{\hat{c}_{\bm{R}}, \hat{c}^{\dagger}_{\bm{R}^{\prime}}\right\} = \delta_{\bm{R}, \bm{R}^{\prime}}.
 \end{align}
@@ -250,68 +252,337 @@ Shanghai 201210, China.
 \begin{align}
 	\hat{H} = \sum_{\bm{R}, \bm{\delta}} t \left(\bm{\delta}\right) \hat{c}^{\dagger}_{\bm{R}} \hat{c}_{\bm{R} - \bm{\delta}}. 
 \end{align} 
-现在我们需要将离散的格点算符转换成连续场算符，之所以需要连续场算符\(\hat{\psi}\), 是因为我们需要用一个定义在连续空间上的函数，来对离散的格点进行插值。格点的费米子算符的傅里叶变换为
+格点的费米子算符的傅里叶变换为
 \begin{align}
-	\hat{c}_{\bm{R}} = \frac{1}{\sqrt{N}} \sum_{\bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{R}} \hat{c}_{\bm{k}}.
+	\begin{split}
+		\hat{c}_{\bm{R}} &= \frac{1}{\sqrt{N}} \sum_{\bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{R}} \hat{c}_{\bm{k}} , \\
+		\hat{c }_{\bm{k}} & = \frac{1}{\sqrt{N}} \sum_{\bm{R}} e^{-i \bm{k} \cdot \bm{R}} \hat{c}_{\bm{R}}.
+	\end{split}
 \end{align}
-现在定义一个作用在连续坐标\(\bm{r}\)上的插值场，
+相应地，动量空间中的费米子算符满足
 \begin{align}
-	\hat{\Psi} \left(\bm{r}\right) = \frac{1}{\sqrt{\mathcal{A}}} \sum_{\bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{r}} \hat{c}_{\bm{k}},
+	\left\{\hat{c }_{\bm{k}}, \hat{c }^{\dagger}_{\bm{k}^{\prime}}\right\} = \delta_{\bm{k}, \bm{k}^{\prime}}.
 \end{align}
-其中\(\mathcal{A}\)是体系的面积（这里仅讨论二维情况）。这里\(\bm{r}\)可以取任意连续值，而并不要求是格点，
-当取
+需要注意的是，这里的\(\bm{k}\)虽然位于第一布里渊区中，但是由于我们考虑的是有限周期体系，此时的\(\bm{k}\)仍然是离散的。
+
+\subsection{从离散格点算符构造连续插值场}
+
+现在我们希望用一个定义在连续空间中的算符值函数，来对原始的离散格点算符进行插值。回顾格点费米子算符的傅立叶表示\(\hat{c}_{\bm{R}} = \frac{1}{\sqrt{N}} \sum_{\bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{R}} \hat{c}_{\bm{k}}\)，虽然\(\bm{R}\)只能取离散的格点位置，但是右侧的指数函数完全可以推广到任意连续空间坐标\(\bm{r}\)。
+
+由此，定义一个作用在连续空间\(\bm{r}\)上的插值场\(\hat{\mathcal{C}} \left(\bm{r}\right) \)，
 \begin{align}
-	\bm{r} = \bm{R},
+	\hat{\mathcal{C}}\left(\bm{r}\right) \equiv \frac{1}{\sqrt{N}} \sum_{\bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{r}} \hat{c}_{\bm{k}},
 \end{align}
-时， 
+显然，当连续空间坐标取在实际格点位置上时
 \begin{align}
-	\hat{\Psi} \left(\bm{R}\right) = \frac{1}{\sqrt{\mathcal{A}}} \sum_{\bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{R}} \hat{c}_{\bm{k}},
+	\hat{\mathcal{C}} \left(\bm{R}\right) = \frac{1}{\sqrt{N}} \sum_{\bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{R}} \hat{c}_{\bm{k}} = \hat{c }_{\bm{R}},
 \end{align}
-对于周期体系的面积，有
+由此，我们成功构造了一个定义在连续空间中的插值场。这里需要强调的是，连续插值本身不要求改变原始傅立叶变换中的归一化系数\(1/\sqrt{N}\)。另外，这里选择的是由第一布里渊区内平面波构成的傅立叶插值方式。插值本身并不是唯一的，但在给定这一傅立叶模式集合后，其展开系数由原始晶格算符确定,即
 \begin{align}
-	\mathcal{A} = N A_{\mathrm{uc}},
+	\sum_{\bm{R}} e^{i \left(\bm{k} - \bm{k}^{\prime}\right)\cdot \bm{R}} = N \delta_{\bm{k}, \bm{k}^{\prime}}
 \end{align}
-这里\(N\)是原胞数量，\(A_{\mathrm{uc}}\)是单个原胞的面积。于是格点的费米子算符可以表示成连续函数在格点处的取值。
+
+尽管上述\(\hat{\mathcal{C }} \left(\bm{r}\right)\)已经实现了连续插值，但是它仍然继承了原始格点算符的归一化方式。在离散晶格理论中，\(\hat{n }_{\bm{R}} = \hat{c }^{\dagger}_{\bm{R}} \hat{c }_{\bm{R}}\), 表示格点\(\bm{R}\)上的粒子数。因此，整个体系的总粒子数算符为
+\begin{align}
+	\hat{N }_{\mathrm{e}} = \sum_{\bm{R}} \hat{c }^{\dagger}_{\bm{R}} \hat{c }_{\bm{R}}.
+\end{align}
+利用格点费米子算符的傅立叶变换，可以得到
+\begin{align}
+	\hat{N }_{\mathrm{e}} = \sum_{\bm{k} \in \mathrm{BZ} } \hat{c }^{\dagger}_{\bm{k}} \hat{c }_{\bm{k}}.
+\end{align}
+但是，在连续场理论中，我们通常希望用连续空间中的粒子数密度来表述体系，即希望存在一个连续场算符\(\hat{\Psi} \left(\bm{r}\right)\)， 使得
+\begin{align}
+	\hat{N }_{\mathrm{e}} = \int_{\mathcal{A }}  \operatorname{d}^{2} \bm{r} \hat{\Psi}^{\dagger} \left(\bm{r}\right) \hat{\Psi} \left(\bm{r}\right).
+\end{align}
+因此，我们需要检查刚刚定义的插值场\(\hat{\mathcal{C }} \left(\bm{r}\right)\)是否已经满足这一要求。将其定义代入， 有
+\begin{align}
+	\int_{\mathcal{A }}  \operatorname{d}^{2} \bm{r} \hat{\mathcal{C}}^{\dagger} \left(\bm{r}\right) \hat{\mathcal{C}} \left(\bm{r}\right)  = \frac{1 }{N } \sum_{\bm{k}, \bm{k}^{\prime} \in \mathrm{BZ} } \hat{c }^{\dagger}_{\bm{k}} \hat{c }_{\bm{k}^{\prime}} \int_{\mathcal{A }}  \operatorname{d}^{2} \bm{r} e^{i \left(\bm{k}^{\prime} - \bm{k}\right)\cdot \bm{r}}.
+\end{align}
+对于有限周期体系，有平面波积分关系
+\begin{align}
+	\int_{\mathcal{A }}  \operatorname{d}^{2} \bm{r} e^{i \left(\bm{k}^{\prime} - \bm{k}\right)\cdot \bm{r}} = \mathcal{A } \delta_{\bm{k}, \bm{k}^{\prime}}.
+\end{align}
+因此
+\begin{align}
+	\int_{\mathcal{A }}  \operatorname{d}^{2} \bm{r} \hat{\mathcal{C}}^{\dagger} \left(\bm{r}\right) \hat{\mathcal{C}} \left(\bm{r}\right) = \frac{\mathcal{A }}{N } \sum_{\bm{k} \in \mathrm{BZ}} \hat{c }^{\dagger}_{\bm{k}} \hat{c }_{\bm{k}} = A_{\mathrm{uc}} \hat{N }_{\mathrm{e}}.
+\end{align}
+也就是说，最初定义的连续插值场满足
+\begin{align}
+	\hat{N }_{\mathrm{e}} = \frac{1 }{A_{\mathrm{uc}}} \int_{\mathcal{A }}  \operatorname{d}^{2} \bm{r} \hat{\mathcal{C}}^{\dagger} \left(\bm{r}\right) \hat{\mathcal{C}} \left(\bm{r}\right).
+\end{align}
+为了使连续场的双线性算符具有粒子数密度的归一化，我们可以将上式中的 \(1/A_{\mathrm{uc}}\) 吸收到连续场算符的定义中。因此，重新定义连续插值场
+\begin{align}
+	\hat{\Psi} \left(\bm{r}\right) \equiv \frac{1}{\sqrt{A_{\mathrm{uc}}}} \hat{\mathcal{C }} \left(\bm{r}\right).
+\end{align}
+于是
+\begin{align}
+	\hat{\Psi} \left(\bm{r}\right) = \frac{1}{\sqrt{A_{\mathrm{uc}}}} \frac{1}{\sqrt{N}} \sum_{\bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{r}} \hat{c }_{\bm{k}} = \frac{1}{ \sqrt{N A_{\mathrm{uc}}}} \sum_{\bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{r}} \hat{c }_{\bm{k}},
+\end{align}
+利用\(\mathcal{A } = N A_{\mathrm{uc}}\)。最终得到归一化后的连续插值场为
 \begin{align}
 	\boxed{
-		\hat{c}_{\bm{R}} = \left(A_{\mathrm{uc}}\right)^{1/2} \hat{\Psi} \left(\bm{r}\right) \bigg|_{\bm{r} = \bm{R}}. 
+		\hat{\Psi} \left(\bm{r}\right) = \frac{1}{\sqrt{\mathcal{A }}}\sum_{\bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{r}} \hat{c }_{\bm{k}},
 	}
 \end{align}
-但是这里的连续场并不一定是慢变场。格点费米子算符需要用连续包络场在格点处的取值表示，而格点求和则在低能近似(慢变近似)下改写为连续积分。离散跃迁位移\(\bm{\delta}\)仍然保留，并在后续梯度展开中形成连续哈密顿量的各阶系数。而上式中对动量\(\bm{k}\)是在整个BZ中进行求和，因此如果存在很大的动量分量，那么连续场可能在晶格尺度上快速变化，并不一定适合做梯度展开。连续插值场的存在只是傅里叶变换的结果。
+相应地，原始格点费米子算符可以表示为
+\begin{align}
+	\boxed{
+		\hat{c}_{\bm{R}} = \sqrt{A_{\mathrm{uc}}} \hat{\Psi} \left(\bm{r}\right) \bigg|_{\bm{r} = \bm{R}}. 
+	}
+\end{align}
+相当于我们主动对连续插值场做了一次归一化，这里的归一化保证了
+\begin{align}
+	\sum_{\bm{R}} \hat{c }^{\dagger}_{\bm{R}} \hat{c }_{\bm{R}} = \int_{\mathcal{A }}  \operatorname{d}^{2} \bm{r}  \hat{\Psi}^{\dagger} \left(\bm{r}\right) \hat{\Psi} \left(\bm{r}\right).
+\end{align}
+但是这里的连续插值场并不一定是慢变场。如果存在很大的动量分量，那么连续场可能在晶格尺度上快速变化，并不一定适合做梯度展开。连续插值场的存在只是傅里叶变换的结果。
 
-现在引入低能动量截断，假设我们关注的低能态在某个动量\(\bm{K}\)附近，我们可以将原来位于布里渊区中的动量写成\(\bm{K}\)和一个小动量\(\bm{q}\)的求和，也就是
+\subsection{动量空间中的连续化}
+在二维有限周期性体系当中，定义二维倒格子的基矢为\(\bm{b }_{1}, \bm{b }_{2}\)，满足\(\bm{a }_{i }\cdot \bm{b }_{j} = 2 \pi \delta_{ij}\)。由于采用周期性边界，体系在晶格基矢方向上的周期分别为\(N_{1 } \bm{a }_{1}\)和\(N_{2 } \bm{a }_{2}\)。因此允许的动量可以写成
+\begin{align}
+	\bm{k} = \frac{m_1}{N_1} \bm{b }_{1} + \frac{m_{2}}{N_{2}} \bm{b }_{2}, \quad m_{1}, m_{2 } \in \mathbb{Z}.
+\end{align}
+动量空间中的两个基本网格矢量为\(\Delta \bm{k}_{1} = \bm{b }_{1} /N_{1}, \, \Delta \bm{k}_{2} = \bm{b}_{2}/N_{2}\)。每一个离散动量点所对应的动量空间面积为
+\begin{align}
+	\Delta A_{\bm{k}} = \left|\Delta \bm{k}_{1} \times \Delta \bm{k}_{2}\right| = \frac{\left|\bm{b }_{1} \times \bm{b }_{2}\right|}{N_{1} N_{2}},
+\end{align}
+注意到第一布里渊区的面积为\(A_{\mathrm{BZ}} = \left|\bm{b }_{1} \times \bm{b }_{2}\right|\). 所以有
+\begin{align}
+	\Delta A_{\bm{k}} = \frac{A_{\mathrm{BZ}}}{N}.
+\end{align}
+之前有\(A_{\mathrm{uc }} A_{\mathrm{BZ}} = \left(2 \pi\right)^{2}\), 利用\(\mathcal{A } = N A_{\mathrm{uc}}\), 容易得到
+\begin{align}
+	\mathcal{A } \Delta A_{\bm{k}} = N A_{\mathrm{uc}} \frac{A_{\mathrm{BZ}}}{N } = A_{\mathrm{uc}} A_{\mathrm{BZ}} = \left(2 \pi\right)^{2}.
+\end{align}
+即
+\begin{align}
+	\boxed{
+		\mathcal{A } \Delta A_{\bm{k}} = \left(2 \pi\right)^{2}.
+	}
+\end{align}
+
+现在我们将离散动量求和改写为连续动量积分，对于定力在动量空间中的函数\(F \left(\bm{k}\right)\), 当体系足够大时，有Riemann求和关系
+\begin{align}
+	\sum_{\bm{k} \in \mathrm{BZ}} \Delta A_{\bm{k}} F \left(\bm{k}\right) \longrightarrow \int_{\mathrm{BZ}} \operatorname{d}^{2} \bm{k} F \left(\bm{k}\right),
+\end{align}
+因此
+\begin{align}
+	\sum_{\bm{k} \in \mathrm{BZ}} F \left(\bm{k}\right) \longrightarrow \frac{1}{ \Delta A_{\bm{k}}} \int_{\mathrm{BZ}} \operatorname{d}^{2} \bm{k} F \left(\bm{k}\right),
+\end{align}
+利用
+\begin{align}
+	\Delta A_{\bm{k}} = \frac{\left(2 \pi\right)^{2}}{\mathcal{A }},
+\end{align}
+可以得到
+\begin{align}
+	\sum_{\bm{k} \in \mathrm{BZ}} \longrightarrow \frac{\mathcal{A }}{\left(2 \pi\right)^{2}}  \int_{\mathrm{BZ}} \operatorname{d}^{2} \bm{k}.
+\end{align}
+
+在进行了上述准备后，现在我们将离散动量算符推导至连续动量场算符。但是这里不能直接将求和替换成积分，因为离散动量算符与连续动量场算符满足不同形式的反对易关系。在原始有限晶格体系中，离散动量算符满足的反对易关系为\(\left\{\hat{c }_{\bm{k}}, \hat{c }^{\dagger}_{\bm{k}^{\prime}}\right\} = \delta_{\bm{k}, \bm{k}^{\prime}}\), Kronecker delta的筛选性质为
+\begin{align}
+	\sum_{\bm{k}^{\prime}} \delta_{\bm{k}, \bm{k}^{\prime}} F \left(\bm{k}^{\prime}\right) = F \left(\bm{k}\right).
+\end{align}
+而连续动量空间中的Dirac delta函数满足
+\begin{align}
+	\int \operatorname{d}^{2} \bm{k}^{\prime} \delta^{\left(2\right)} \left(\bm{k} - \bm{k}^{\prime}\right) F \left(\bm{k}^{\prime}\right) = F \left(\bm{k}\right).
+\end{align}
+为了比较二者，将离散求和写成带有动量网格面积的形式
+\begin{align}
+	F \left(\bm{k}\right) = \sum_{\bm{k}^{\prime}} \delta_{\bm{k},\bm{k}^{\prime}} F \left(\bm{k}^{\prime}\right) = \sum_{\bm{k}^{\prime}} \Delta A_{\bm{k}} \left(\frac{\delta_{\bm{k}, \bm{k}^{\prime}}}{ \Delta A_{\bm{k}}}\right) F \left(\bm{k}^{\prime}\right),
+\end{align}
+在连续极限下， 
+\begin{align}
+	F \left(\bm{k}\right) = \int \operatorname{d}^{2} \bm{k}^{\prime} \delta^{\left(2\right)} \left(\bm{k} - \bm{k}^{\prime}\right) F \left(\bm{k}^{\prime}\right) .
+\end{align}
+比较可以得到
+\begin{align}
+	\boxed{
+		\frac{\delta_{\bm{k}, \bm{k}^{\prime}}}{ \Delta A_{\bm{k}}} \longrightarrow  \delta^{\left(2\right)} \left(\bm{k} - \bm{k}^{\prime}\right).
+	}
+\end{align}
+这个关系是在连续积分和分布意义下成立的，并不是将 Kronecker delta 与 Dirac delta 直接等同起来。
+
+现在我们希望定义一个连续动量空间中的场算符\(\hat{\Psi} \left(\bm{k}\right)\), 使其在第一布里渊区内满足Dirac delta 归一化的反对易关系
+\begin{align}
+	\left\{\hat{\Psi} \left(\bm{k}\right), \hat{\Psi}^{\dagger} \left(\bm{k}^{\prime}\right)\right\} = \delta^{\left(2\right)} \left(\bm{k} - \bm{k}^{\prime}\right).
+\end{align}
+这是我们采用二维对称 Fourier 变换时所选择的动量场归一化规范。暂时将连续动量场与离散动量算符之间的关系写成
+\begin{align}
+	\hat{\Psi} \left(\bm{k}\right) = D \hat{c }_{\bm{k}},
+\end{align}
+其中\(D \)是待确定的归一化系数。因此
+\begin{align}
+	\left\{\hat{\Psi} \left(\bm{k}\right), \hat{\Psi}^{\dagger} \left(\bm{k}^{\prime}\right)\right\} = \left|D \right|^2 \left\{\hat{c }_{\bm{k}}, \hat{c }^{\dagger}_{\bm{k}^{\prime}}\right\} = \left|D \right|^2 \delta_{\bm{k}, \bm{k}^{\prime}}.
+\end{align}
+由于\(\delta_{\bm{k}, \bm{k}^{\prime}}/ \Delta A_{\bm{k}} \longrightarrow  \delta^{\left(2\right)} \left(\bm{k} - \bm{k}^{\prime}\right)\), 所以必定有
+\begin{align}
+	\left|D \right|^2 = \frac{1}{\Delta A_{\bm{k}}},
+\end{align}
+取正归一化系数
+\begin{align}
+	D =  \frac{1}{\sqrt{\Delta A_{\bm{k}}}}
+\end{align}
+因此，在取连续极限时，离散晶格动量算符与连续动量场算符之间的重标度关系为
+\begin{align}
+	\hat{\Psi} \left(\bm{k}\right) = \frac{1}{\sqrt{\Delta A_{\bm{k}}}} \hat{c }_{\bm{k}}.
+\end{align}
+利用\(\Delta A_{\bm{k}} = \left(2 \pi\right)^2/\mathcal{A }\), 可以改写成
+\begin{align}
+	\boxed{
+		\hat{\Psi} \left(\bm{k}\right) = \frac{\sqrt{\mathcal{A }}}{2 \pi} \hat{c }_{\bm{k}}
+	},
+\end{align}
+反过来有
+\begin{align}
+	\boxed{
+		\hat{c }_{\bm{k}} = \sqrt{\Delta A_{\bm{k}}} \hat{\Psi} \left(\bm{k}\right) = \frac{2 \pi}{\sqrt{\mathcal{A }}} \hat{\Psi} \left(\bm{k}\right)
+	}
+\end{align}
+需要强调的是，\(\hat{c }_{\bm{k}}\) 是有限晶格中的离散动量算符，而 \( \hat{\Psi} \left(\bm{k}\right)\) 是连续极限中重新归一化的动量场算符。这是连续极限下的重标度对应关系，并不是两种不同归一化的算符可以直接等同。
+
+在动量空间中再次验证总粒子数，有限晶格体系中的总粒子数为\(\hat{N }_{e} = \sum_{\bm{k}\in\mathrm{BZ}}\hat{c }^{\dagger}_{\bm{k}} \hat{c }_{\bm{k}}\)。代入\(\hat{c }_{\bm{k}} =  \sqrt{\Delta A_{\bm{k}}} \hat{\Psi} \left(\bm{k}\right)\)， 有
+\begin{align}
+	\hat{N }_{e} = \sum_{\bm{k}\in\mathrm{BZ}} \Delta A_{\bm{k}} \hat{\Psi}^{\dagger} \left(\bm{k}\right)\hat{\Psi} \left(\bm{k}\right)，
+\end{align}
+取极限有
+\begin{align}
+	\hat{N }_{e} = \int_{\mathrm{BZ}} \operatorname{d}^{2} \bm{k}  \hat{\Psi}^{\dagger} \left(\bm{k}\right)\hat{\Psi} \left(\bm{k}\right).
+\end{align}
+
+\subsection{连续插值场自身的傅立叶变换}
+现在建立实空间连续插值场\(\hat{\Psi} \left(\bm{r}\right)\)与动量空间连续场\(\hat{\Psi} \left(\bm{k}\right)\)之间的傅立叶变换关系。回顾
+\begin{align*}
+	\hat{\Psi} \left(\bm{r}\right) = \frac{1}{\sqrt{\mathcal{A }}} \sum_{ \bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{r}} \hat{c }_{\bm{k}}
+\end{align*}
+代入离散动量算符与连续动量场算符之间的关系\(\hat{c }_{\bm{k}} = \sqrt{\Delta A_{\bm{k}}} \hat{\Psi} \left(\bm{k}\right)\), 则有
+\begin{align}
+	\hat{\Psi} \left(\bm{r}\right) = \frac{1}{\sqrt{\mathcal{A }}} \sum_{ \bm{k} \in \mathrm{BZ}} e^{i \bm{k} \cdot \bm{r}} \sqrt{\Delta A_{\bm{k}}} \hat{\Psi} \left(\bm{k}\right) = \frac{1}{\sqrt{\mathcal{A } \Delta A_{\bm{k}} }} \sum_{\bm{k} \in \mathrm{BZ} } \Delta A_{\bm{k}} e^{i \bm{k} \cdot \bm{r}} \hat{\Psi} \left(\bm{k}\right),
+\end{align}
+取热力学极限
+\begin{align}
+	\hat{\Psi} \left(\bm{r}\right) =  \frac{1}{\sqrt{\mathcal{A } \Delta A_{\bm{k}} }} \int_{\mathrm{BZ}} \operatorname{d}^{2} \bm{k}  e^{i \bm{k} \cdot \bm{r}}  \hat{\Psi} \left(\bm{k}\right),
+\end{align}
+利用\(\mathcal{A } \Delta A_{\bm{k}}  = \left(2 \pi\right)^{2}\), 得到
+\begin{align}
+	\boxed{
+		\hat{\Psi} \left(\bm{r}\right) =  \frac{1}{2\pi} \int_{\mathrm{BZ}} \operatorname{d}^{2} \bm{k}  e^{i \bm{k} \cdot \bm{r}}  \hat{\Psi} \left(\bm{k}\right),
+	}
+\end{align}
+可以验证实空间连续插值场算符的反对易关系
+\begin{align}
+	\begin{split}
+		\left\{\hat{\Psi} \left(\bm{r}\right), \hat{\Psi}^{\dagger} \left(\bm{r}^{\prime}\right)\right\} & = \frac{1}{\left(2\pi\right)^{2}} \int_{\mathrm{BZ}} \operatorname{d}^{2} \bm{k} \int_{\mathrm{BZ}} \operatorname{d}^{2} \bm{k}^{\prime } e^{i \left(\bm{k} \cdot \bm{r} - \bm{k}^{\prime} \cdot \bm{r}^{\prime}\right)} \delta^{\left(2\right)} \left(\bm{k} - \bm{k}^{\prime}\right) \\
+		& =  \frac{1}{\left(2\pi\right)^{2}} \int_{\mathrm{BZ}} \operatorname{d}^{2} \bm{k} e^{i \bm{k} \cdot \left(\bm{r} - \bm{r}^{\prime}\right)},
+	\end{split}
+\end{align}
+也就是
+\begin{align}
+	\left\{\hat{\Psi} \left(\bm{r}\right), \hat{\Psi}^{\dagger} \left(\bm{r}^{\prime}\right)\right\} = \delta^{\left(2\right)}_{\mathrm{BZ}} \left(\bm{r} - \bm{r}^{\prime}\right).
+\end{align}
+注意，这里不是完整的Dirac delta函数，这是限制在BZ中的傅立叶投影核。定义为
+\begin{align}
+	\delta^{\left(2\right)}_{\mathrm{BZ}} \left(\bm{r} - \bm{r}^{\prime}\right) \equiv \frac{1}{\left(2 \pi\right)^{2}} \int_{\mathrm{BZ}} \operatorname{d}^{2} \bm{k} e^{i \bm{k} \cdot \left(\bm{r} - \bm{r}^{\prime}\right)}.
+\end{align}
+反之，从实空间到动量空间中的傅立叶变换则是
+\begin{align}
+	\hat{\Psi} \left(\bm{k}\right) = \frac{1}{2\pi} \int_{\mathbb{R }^{2}} \operatorname{d}^{2} \bm{r} e^{-i \bm{k} \cdot \bm{r}} \hat{\Psi} \left(\bm{r}\right), \quad \bm{k} \in \mathrm{BZ}.
+\end{align}
+
+\subsection{低能动量截断}
+我们已经构造了连续插值场\(\hat{\Psi} \left(\bm{r}\right)\)。虽然\(\hat{\Psi} \left(\bm{r}\right)\)是定义在连续空间中的场算符，但是由于其中包含整个第一布里渊区的傅立叶模式，所以其不一定是慢变场算符。特别地，当傅立叶模式的波矢满足\(\left|\bm{k}\right| = O \left(a^{-1}\right)\)时，其在相邻格点之间可能产生\(O \left(1\right)\)的相位变化。
+
+现在，假设我们所关注的低能电子态位于某个动量\(\bm{K}\)附近，将原始晶体动量写成一个大动量\(\bm{K}\)和一个小动量\(\bm{q}\)的求和，也就是
 \begin{align}
 	\bm{k} = \bm{K} + \bm{q},
 \end{align}
-其中我们对小动量的区域做一定的限制，取截断\(\Lambda\) 
+其中\(\bm{q }\)表示相对于低能展开中心的小动量，并且取截断
 \begin{align}
-	\left|\bm{q}\right| < \Lambda, \quad \Lambda a \ll 1,
+	\boxed{
+		\left|\bm{q}\right| < \Lambda, \quad \Lambda a \ll 1,
+	}
 \end{align}
-\(a\) 是周期性体系的晶格常数。在这个小区域内，格点算符可以近似成
+这里假定所选择的动量代表区域包含完整的低能邻域；如果 \(\bm{K}\) 位于第一布里渊区边界，则应利用倒格矢等价关系选取相应的动量代表，避免重复计数。
+
+对连续插值场进行低能动量投影，得到
 \begin{align}
-	\hat{c}_{\bm{R}}  \simeq \frac{1}{\sqrt{N}} \sum_{\left|\bm{q}\right|  < \Lambda} e^{i \left(\bm{K} + \bm{q} \right) \cdot \bm{R}} \hat{c}_{\bm{K} + \bm{q}}.
+	\begin{split}
+		\hat{\Psi}_{\mathrm{low}} \left(\bm{r}\right) & = \frac{1}{2 \pi} \int_{\left|\bm{q}\right| < \Lambda} \operatorname{d}^{2} \bm{q } e^{i \left(\bm{K} + \bm{q}\right) \cdot \bm{r}} \hat{\Psi} \left(\bm{K} + \bm{q}\right) \\
+		& = e^{i \bm{K} \cdot \bm{r}} \frac{1}{2 \pi} \int_{\left|\bm{q}\right| < \Lambda} \operatorname{d}^{2} \bm{q } e^{i \bm{q } \cdot \bm{r }} \hat{\Psi} \left(\bm{K} + \bm{q }\right).
+	\end{split}
 \end{align}
-\(e^{i \bm{K} \cdot \bm{R}}\) 是一个实空间中快速振荡的相位因子（对于本文后续关心的非零低能动量中心，我们通常假设\(\bm{K} \sim a^{-1}\)），提出该相位，则有
+这里仅仅是进行低能动量投影，并不意味\(\hat{\Psi}_{\mathrm{low}} \left(\bm{r}\right)\)已经成为慢变场，因为其中仍然包含展开中心对应的载波相位\(e^{i \bm{K} \cdot \bm{r}}\)。
+
+为了将载波相位与低能变化分离开来，定义低能慢变包络场
 \begin{align}
-	\hat{c}_{\bm{R}}  \simeq \frac{1}{\sqrt{N}}   e^{i \bm{K} \cdot \bm{R}} \sum_{\left|\bm{q}\right|  < \Lambda}  e^{i \bm{q} \cdot \bm{R}} \hat{c}_{\bm{K} + \bm{q}},
+	\boxed{
+		\hat{\psi} \left(\bm{r}\right) \equiv e^{-i \bm{K} \cdot \bm{r}} \hat{\Psi}_{\mathrm{low}} \left(\bm{r}\right) .
+	}
 \end{align}
-定义低能慢变包络场
+因此
+\begin{align}
+	\boxed{
+		\hat{\psi} \left(\bm{r}\right) = \frac{1}{2 \pi} \int_{\left|\bm{q }\right| < \Lambda} \operatorname{d}^{2} \bm{q } e^{i \bm{q } \cdot \bm{r}} \hat{\Psi} \left(\bm{K} + \bm{q}\right).
+	}
+\end{align}
+现在，我们独立地对该连续包络场进行傅立叶变换，定义
+\begin{align}
+	\hat{\psi}\left(\bm{q}^{\prime}\right) = \frac{1}{2 \pi} \int_{\mathbb{R }^{2}} \operatorname{d}^{2} \bm{r} e^{-i \bm{q}^{\prime} \cdot \bm{r}} \hat{\psi} \left(\bm{r}\right).
+\end{align}
+这里暂时不先对\(\bm{q}^{\prime}\)的范围进行限制。将包络场的定义代入
+\begin{align}
+	\begin{split}
+		\hat{\psi}\left(\bm{q}^{\prime}\right) & = \frac{1}{ \left(2 \pi\right)^{2}} \int_{\left|\bm{q}\right| < \Lambda} \operatorname{d}^{2} \bm{q} \hat{\Psi} \left(\bm{K} + \bm{q}\right) \int_{\mathbb{R}^{2}} \operatorname{d}^{2} \bm{r}  e^{i \left(\bm{q} - \bm{q}^{\prime}\right) \cdot \bm{r}} \\
+		& = \int_{\left|\bm{q}\right| < \Lambda} \operatorname{d}^{2} \bm{q} \delta^{\left(2\right)} \left(\bm{q} - \bm{q}^{\prime}\right) \hat{\Psi} \left(\bm{K} + \bm{q}\right).
+	\end{split}
+\end{align}
+因此
+\begin{align}
+	\hat{\psi} \left(\bm{q}^{\prime}\right) = \begin{cases}
+		\hat{\Psi} \left(\bm{K} + \bm{q}^{\prime}\right), & \left|\bm{q}^{\prime}\right| < \Lambda, \\
+		0, & \left|\bm{q}^{\prime}\right| \geq \Lambda.
+	\end{cases}
+\end{align}
+可以看到，低能包络场的动量空间分布，实际上来自于连续插值场在\(\bm{K}\)附近的傅立叶模式。并且将动量原点从\(\bm{K}\)平移到了零点。
+
+由此，低能慢变包络场的傅立叶变换为
+\begin{align}
+	\boxed{
+		\begin{aligned}
+			\begin{split}
+				\hat{\psi} \left(\bm{r}\right) & = \frac{1}{2 \pi} \int_{\left|\bm{q}\right| < \Lambda} \operatorname{d}^{2} \bm{q} e^{i \bm{q} \cdot \bm{r}} \hat{\psi} \left(\bm{q}\right), \\
+				\hat{\psi}^{\dagger} \left(\bm{r}\right) & = \frac{1}{2 \pi} \int_{\left|\bm{q}\right| < \Lambda} \operatorname{d}^{2} \bm{q} e^{-i \bm{q} \cdot \bm{r}} \hat{\psi}^{\dagger} \left(\bm{q}\right).
+			\end{split}
+		\end{aligned}
+	}
+\end{align}
+
+
+如果暂时不取热力学极限，仍然使用原始晶格动量算符，则低能慢变包络场可以表示为 
 \begin{align}
 	\boxed{
 		\hat{\psi}\left(\bm{r}\right) = \frac{1}{\sqrt{\mathcal{A}}} \sum_{\left|\bm{q}\right|  < \Lambda}  e^{i \bm{q} \cdot \bm{r}} \hat{c}_{\bm{K} + \bm{q}},
 	}
 \end{align}
-可以看到包络场的空间变化由\(\bm{q}\)控制。由于所选取的低能动量中心满足\(\left|\bm{K}\right| \sim a^{-1}\), 而包络动量\(\left|\bm{q}\right| \ll a^{-1}\), 载波相位\(e^{i \bm{K} \cdot \bm{R}}\)在相邻格点之间可以产生\(\mathcal{O}\left(1\right)\)的相位变化，因此在晶格尺度上快速振荡；相比之下，\(e^{i \bm{q} \cdot \bm{R}}\)在相邻格点之间的相位变化满足\( \left|\bm{q}\right| a \ll 1\), 从而构成缓慢变化的包络场。这也是后面我们将求和写成积分，以及梯度展开的基础。
-
-格点费米子算符变成
+根据前面建立的关系\(\hat{c}_{\bm{R}} = \sqrt{A_{\mathrm{uc}}} \hat{\Psi} \left(\bm{R}\right)\), 在低能近似下，仅保留展开中心\(\bm{K}\)附近的傅立叶模式
+\begin{align}
+	\hat{c}_{\bm{R}} \simeq \sqrt{A_{\mathrm{uc}}} \hat{\Psi}_{\mathrm{low}} \left(\bm{R}\right),
+\end{align}
+利用\(\hat{\psi} \left(\bm{r}\right) = e^{-i \bm{K} \cdot \bm{r}} \hat{\Psi}_{\mathrm{low}} \left(\bm{r}\right)\), 最终可以得到
 \begin{align}
 	\boxed{
-		\hat{c}_{\bm{R}} \simeq \left(A_{\mathrm{uc}}\right)^{1/2}  e^{i \bm{K} \cdot \bm{R}} \hat{\psi}\left(\bm{R}\right)
+		\hat{c}_{\bm{R}} \simeq \sqrt{A_{\mathrm{uc}}} e^{i \bm{K} \cdot \bm{R}} \hat{\psi} \left(\bm{R}\right).
 	}
 \end{align}
-带入到哈密顿量中有
+相应的产生算符为
 \begin{align}
-	\hat{H} = A_{\mathrm{uc}} \sum_{\bm{R}, \bm{\delta}} t \left(\bm{\delta}\right) e^{ - i \bm{K} \cdot \bm{\delta}} \hat{\psi}^{\dagger} \left(\bm{R}\right) \hat{\psi} \left(\bm{R} - \bm{\delta}\right),
+	\boxed{
+		\hat{c}^{\dagger}_{\bm{R}} \simeq \sqrt{A_{\mathrm{uc}}} e^{-i \bm{K} \cdot \bm{R}} \hat{\psi}^{\dagger} \left(\bm{R}\right).
+	}
+\end{align}
+可以看到包络场的空间变化由\(\bm{q}\)控制。由于所选取的低能动量中心满足\(\left|\bm{K}\right| \sim a^{-1}\), 而包络动量\(\left|\bm{q}\right| \ll a^{-1}\), 载波相位\(e^{i \bm{K} \cdot \bm{R}}\)在相邻格点之间可以产生\(\mathcal{O}\left(1\right)\)的相位变化，因此在晶格尺度上快速振荡；相比之下，\(e^{i \bm{q} \cdot \bm{R}}\)在相邻格点之间的相位变化满足\( \left|\bm{q}\right| a \ll 1\), 从而构成缓慢变化的包络场。这也是后面我们将求和写成积分，以及梯度展开的基础。
+
+有效哈密顿量为
+\begin{align}
+	\hat{H}_{\mathrm{eff}} = A_{\mathrm{uc}} \sum_{\bm{R}, \bm{\delta}} t \left(\bm{\delta}\right) e^{ - i \bm{K} \cdot \bm{\delta}} \hat{\psi}^{\dagger} \left(\bm{R}\right) \hat{\psi} \left(\bm{R} - \bm{\delta}\right),
 \end{align}
 利用前面的积分求和关系\(A_{\mathrm{uc}} \sum_{\bm{R}} \rightarrow \int d \bm{r}\), 由于\(\hat{\psi}\left(\bm{r}\right)\)是慢变的，其在一个原胞尺度内变化很小，所以在一个原胞内可以认为
 \begin{align}
@@ -319,12 +590,14 @@ Shanghai 201210, China.
 \end{align}
 其中定义
 \begin{align}
-	F \left(\bm{r}\right) = \sum_{\bm{\delta}} t \left(\bm{\delta}\right) e^{ - i \bm{K} \cdot \bm{\delta}} \hat{\psi}^{\dagger} \left(\bm{R}\right) \hat{\psi} \left(\bm{R} - \bm{\delta}\right).
+	F \left(\bm{r}\right) = \sum_{\bm{\delta}} t \left(\bm{\delta}\right) e^{ - i \bm{K} \cdot \bm{\delta}} \hat{\psi}^{\dagger} \left(\bm{r}\right) \hat{\psi} \left(\bm{r} - \bm{\delta}\right).
 \end{align}
+很显然, \(F \left(\bm{r }\right)\)在\(\bm{r}\)上也是慢变的。虽然这里有一个关于\(\bm{\delta}\)的快变振荡因子\(e^{-i \bm{K} \cdot \bm{\delta} }\), 但是我们实际上讨论的是固定跃迁位移\(\bm{\delta}\), 改变位置坐标\(\bm{r }\)的变化。因此，对于求和中的任意一个固定的\(\bm{\delta}\)，相位因子\(e^{-i \bm{K} \cdot \bm{\delta}}\)都与\(\bm{r}\)无关。	而关于\(\bm{r}\)的振荡情况全部由\(\hat{\psi} \left(\bm{r }\right)\)里面的\(\bm{q }\)控制，所以\(F \left(\bm{r}\right)\)是慢变的。也就是说每一个求和项都是关于\(\bm{r}\)的慢变函数，求和后的\(F \left(\bm{r}\right)\)仍然是慢变函数。
+
 更严格的写法是引入Poisson求和公式（Dirac comb formula），也就是
 \begin{align}
 	\boxed{
-		\sum_{\bm{R}}  \delta^{\left(2\right)} \left(\bm{r} - \bm{R}\right) = \frac{1}{A_{\mathrm{uc}}} \sum_{G} e^{i \bm{G} \cdot \bm{r}}
+		\sum_{\bm{R}}  \delta^{\left(2\right)} \left(\bm{r} - \bm{R}\right) = \frac{1}{A_{\mathrm{uc}}} \sum_{\bm{G}} e^{i \bm{G} \cdot \bm{r}}
 	},
 \end{align}
 其中\(\bm{G}\)是倒格矢，于是
@@ -335,9 +608,14 @@ Shanghai 201210, China.
 \begin{align}
 	A_{\mathrm{uc}} \sum_{\bm{R}} F \left(\bm{R}\right) = \int d \bm{r} F \left(\bm{r}\right) + \sum_{\bm{G} \neq 0} \int d \bm{r} e^{i \bm{G} \cdot \bm{r}} F \left(\bm{r}\right).
 \end{align}
-由于\(\left|\bm{G}\right| \sim 1/a\), 而\(F \left(\bm{r}\right)\)只在远长于晶格常数的尺度上变化，所以\(e^{i \bm{G} \cdot \bm{r}}\) 会在原子尺度上快速振荡，积分中正负贡献互相抵消，所以我们可以只保留\(\bm{G} = 0\)这一项。所以求和变积分，本质上是忽略晶格Poisson求和公式中的非零谐波。
+由于非零倒格矢模长的下界\( \sim 1/a\), 而\(F \left(\bm{r}\right)\)只在远长于晶格常数的尺度上变化，所以\(e^{i \bm{G} \cdot \bm{r}}\) 会在原子尺度上快速振荡，积分中正负贡献互相抵消，所以我们可以只保留\(\bm{G} = 0\)这一项。所以求和变积分，本质上是忽略晶格Poisson求和公式中的非零谐波。也就是
+\begin{align}
+	\boxed{
+		A_{\mathrm{uc}}	\sum_{\bm{R}} F \left(\bm{R}\right) = \int \operatorname{d}^{2} \bm{r} F \left(\bm{r}\right)
+	}.
+\end{align}
 
-那么在这个基础上，什么叫作“\(F \left(\bm{r}\right)\)是缓慢变化的呢”， 更仔细的来说，由于 \(\left|\bm{q}\right|  < \Lambda\)，\(F \left(\bm{r}\right)\)中的e指数类似为\(e^{i \left(\bm{q}^{\prime} - \bm{q}\right) \cdot \bm{r}}\), 而\(\bm{q}^{\prime} - \bm{q}\)大小最多为\(2 \Lambda\)。 只要\(2 \Lambda \ll \left|\bm{G}_{\mathrm{min}}\right|\)，意味着对所有的倒格矢\(\bm{G}\)来说，无法满足\(\bm{G} - \left(\bm{q}^{\prime} - \bm{q}\right) = 0\), 那么\(F \left(\bm{r}\right)\) 中没有接近非零原子倒格矢的傅里叶分量，所以\(\bm{G} \neq 0\)的项消失或者被强烈抑制。
+那么在这个基础上，更仔细的来说，由于 \(\left|\bm{q}\right|  < \Lambda\)，\(F \left(\bm{r}\right)\)中的e指数类似为\(e^{i \left(\bm{q}^{\prime} - \bm{q}\right) \cdot \bm{r}}\), 而\(\bm{q}^{\prime} - \bm{q}\)大小最多为\(2 \Lambda\)。 只要\(2 \Lambda \ll \left|\bm{G}_{\mathrm{min}}\right|\)，意味着对所有的倒格矢\(\bm{G}\)来说，无法满足\(\bm{G} - \left(\bm{q} - \bm{q}^{\prime}\right) = 0\), 那么\(F \left(\bm{r}\right)\) 中没有接近非零原子倒格矢的傅里叶分量，所以\(\bm{G} \neq 0\)的项消失或者被强烈抑制。 所以，\(F \left(\bm{r}\right)\)是缓慢变化的呢。
 
 综上，连续模型的哈密顿量可以写成
 \begin{align}
@@ -346,7 +624,9 @@ Shanghai 201210, China.
 	}
 \end{align}
 
-那么接下来我们的目标就是对\(\hat{\psi} \left(\bm{r} - \bm{\delta}\right)\)做梯度展开。在满足\(\Lambda \left|\bm{\delta}\right| \ll 1\)时，可以将\(\delta\)认为是一小量，做梯度展开
+\subsection{梯度展开}
+
+那么接下来我们的目标就是对\(\hat{\psi} \left(\bm{r} - \bm{\delta}\right)\)做梯度展开。在满足\(\Lambda \left|\bm{\delta}\right| \ll 1\)时，可以将\(\bm{q}\cdot \bm{\delta}\)认为是一小量，做梯度展开
 \begin{align}
 	\hat{\psi} \left(\bm{r} - \bm{\delta}\right) = e^{- \bm{\delta} \cdot \nabla} \hat{\psi} \left(\bm{r}\right) =  \hat{\psi} \left(\bm{r}\right) - \delta_{i} \partial_{i} \hat{\psi} \left(\bm{r}\right) + \frac12 \delta_{i}  \delta_{j}  \partial_{i} \partial_{j} \hat{\psi} \left(\bm{r}\right) + \cdots,
 \end{align}
@@ -356,7 +636,7 @@ Shanghai 201210, China.
 \end{align}
 二阶项中的\(i,j\)都是重复指标，因此分别求和就是
 \begin{align}
-	\delta_{i}  \delta_{j}  \partial_{i} \partial_{j} = \sum_{i,j = x,y} \delta_{i}  \delta_{j}  \partial_{i} \partial_{j}  = \delta^{2}_{x} \partial^{2}_{x} + 2 \delta_{x} \delta_{y} \partial_{x} \partial_{y} + \delta^{2}_{y} \partial^{2}_{y.}
+	\delta_{i}  \delta_{j}  \partial_{i} \partial_{j} = \sum_{i,j = x,y} \delta_{i}  \delta_{j}  \partial_{i} \partial_{j}  = \delta^{2}_{x} \partial^{2}_{x} + 2 \delta_{x} \delta_{y} \partial_{x} \partial_{y} + \delta^{2}_{y} \partial^{2}_{y}
 \end{align}
 
 代回到哈密顿量
@@ -454,14 +734,14 @@ Shanghai 201210, China.
 	},
 \end{align}
 
-现在将实空间中的连续模型写到动量空间，包络场的傅里叶变换为
+现在将实空间中的连续模型写到动量空间，前面有包络场的傅里叶变换为
 \begin{align}
-	\hat{\psi} \left(\bm{r}\right)	= \int_{\left|\bm{q}\right| < \Lambda} \frac{d \bm{q}}{\left(2 \pi\right)^{2}}  e^{i \bm{q} \cdot \bm{r}} \hat{\psi} \left(\bm{q}\right).
+	\hat{\psi} \left(\bm{r}\right)	= \frac{1}{2 \pi} \int_{\left|\bm{q}\right| < \Lambda} \operatorname{d}^2 \bm{q}  e^{i \bm{q} \cdot \bm{r}} \hat{\psi} \left(\bm{q}\right).
 \end{align}
 同样约定动量空间中的测度为\(d \bm{q} \equiv d^{2} \bm{q}\)。对于上式求偏导有\(- i \partial_{i} e^{i \bm{q} \cdot \bm{r}}  = q_i e^{i \bm{q} \cdot \bm{r}}\)。所以傅里叶变换在动量空间中有\(-i \partial_{i} \rightarrow q_i\)以及\(- \partial_i \partial_j \rightarrow q_i q_j\)。因此，动量空间中的连续哈密顿量可以写成
 \begin{align}
 	\boxed{
-		\hat{H}_{c} \simeq \int_{\left|\bm{q}\right| < \Lambda} \frac{d \bm{q}}{\left(2 \pi\right)^{2}}  \hat{\psi}^{\dagger} \left(\bm{q}\right) \left[\varepsilon \left(\bm{K}\right) + \hbar v_i \left(\bm{K}\right) q_i + \frac{\hbar^2}{2} \left(m^{-1}\right)_{ij} q_i q_j + \cdots \right] \hat{\psi} \left(\bm{q}\right)
+		\hat{H}_{c} \simeq \int_{\left|\bm{q}\right| < \Lambda} \operatorname{d}^{2 } \bm{q} \,  \hat{\psi}^{\dagger} \left(\bm{q}\right) \left[\varepsilon \left(\bm{K}\right) + \hbar v_i \left(\bm{K}\right) q_i + \frac{\hbar^2}{2} \left(m^{-1}\right)_{ij} q_i q_j + \cdots \right] \hat{\psi} \left(\bm{q}\right)
 	}.
 \end{align} 
 因此，低能色散关系为
@@ -474,7 +754,7 @@ Shanghai 201210, China.
 		\bm{k} = \bm{K} + \bm{q}	
 	}.
 \end{align}
-因此可以写成
+可以写成
 \begin{align}
 	\boxed{
 		E \left(\bm{q}\right) = \varepsilon \left(\bm{K} + \bm{q}\right)
@@ -529,8 +809,8 @@ Shanghai 201210, China.
 	\bm{r}_{S} = \bm{R} + \bm{\tau}_{S}.
 \end{align}
 其中\(S \in \left\{A,B\right\}\)是子晶格指标。
-\vspace{2em}
 
+\vspace{2em}
 
 对于转角双层石墨烯，我们引入层指标\(j \in \left\{t,b\right\}\), 记第\(j\)层的旋转角度为\(\theta_{j}\), 记上下两层的旋转角度分别为
 \begin{align}
@@ -546,6 +826,32 @@ Shanghai 201210, China.
 	\cos \theta_{j} & - \sin \theta_{j} \\ \sin  \theta_{j}  & \cos  \theta_{j} 
 \end{pmatrix}\)是逆时针旋转矩阵。
 
+这里，在对原子位置上的费米子算符进行傅立叶变换是，可以选择格矢\(\bm{R}_{j}\), 也可以选择实际原子位置\(\bm{r}_{j, S }\)作为傅立叶核中的空间坐标。两种convention相差一个与子晶格位置有关的相位因子
+\begin{align}
+	\hat{c }^{\left(\bm{r}\right)}_{j, S, \bm{p }} = e^{-i \bm{p} \cdot \bm{\tau}_{j, S }} \hat{c }^{\left(\bm{R}\right)}_{j, S, \bm{p}}.
+\end{align}
+本文从实空间中的紧束缚模型出发，而跃迁振幅依赖于两个原子之间的实际相对位移
+\begin{align}
+	\bm{d} = \bm{r}_{j,S}-  \bm{r}^{\prime}_{j^{\prime, S^{\prime}}}.
+\end{align}
+为了使跃迁振幅、连续场算符以及后续 Poisson 求和中的空间坐标保持一致，本文统一采用实际原子位置规范。
+
+对于固定的层指标\(j \)和子晶格指标\(S \), 原子位置上的费米子算符的傅立叶变换为
+\begin{align}
+	\begin{split}
+		\hat{c }^{\left(\bm{r}\right)}_{j, S, \bm{r}_{j, S }} & = \frac{1}{\sqrt{N_0}} \sum_{\bm{p} \in \mathrm{BZ}_{j}} e^{i \bm{p }\cdot \bm{r}_{j, S }} \hat{c }_{j, S, \bm{p}},\\
+		\hat{c }_{j, S, \bm{p}} & = \frac{1}{\sqrt{N_0}} \sum_{\bm{r}_{j, S }} e^{ - i \bm{p }\cdot \bm{r}_{j, S }} \hat{c }^{\left(\bm{r}\right)}_{j, S, \bm{r}_{j, S }} 
+	\end{split}
+\end{align}
+需要注意的是，在上述convention下，由于
+\begin{align}
+	\bm{G}_{j} \cdot \bm{r}_{j, S } = \bm{G}_{j} \cdot \bm{R}_{j } + \bm{G}_{j} \cdot \bm{\tau}_{j, S },
+\end{align}
+而 \( \bm{G}_{j} \cdot \bm{R}_{j }  \in 2 \pi \mathbb{Z}\)。因此， 动量空间中的费米子算符满足
+\begin{align}
+	\hat{c}_{j, S, \bm{p} + \bm{G}_{j }} = e^{-i \bm{G}_{j } \cdot \bm{\tau}_{j, S }}\hat{c }_{j, S, \bm{p}}.
+\end{align}
+
 紧束缚哈密顿量应写成
 \begin{align}
 	\hat{H}_{\mathrm{tb}} = \sum_{j,j^{\prime}} \sum_{S,S^{\prime}} \sum_{\bm{r}_{j,S},\bm{r}^{\prime}_{j^{\prime, S^{\prime}}}} t_{j j^{\prime}} \left(\bm{r}_{j,S} -\bm{r}^{\prime}_{j^{\prime, S^{\prime}}} \right) \hat{c}^{\dagger}_{j,S,\bm{r}_{j,S} } \hat{c}_{j^{\prime}, S^{\prime}, \bm{r}^{\prime}_{j^{\prime, S^{\prime}}} }.
@@ -556,11 +862,7 @@ Shanghai 201210, China.
 \end{align}
 对于跃迁项，更仔细地可以写成
 \begin{align}
-	t_{jj^{\prime}} \left(\bm{d}\right) = t \left[\bm{d} + \left(z_{j} - z_{j^{\prime}}\right) \hat{z} \right],
-\end{align}
-其中 
-\begin{align}
-	\bm{d} = \bm{r}_{j,S}-  \bm{r}^{\prime}_{j^{\prime, S^{\prime}}}.
+	t_{jj^{\prime}} \left(\bm{d}\right) = t \left[\bm{d} + \left(z_{j} - z_{j^{\prime}}\right) \hat{z} \right].
 \end{align}
 当层指标相同时，哈密顿量描述的是intralayer coupling, 当层指标不同的时候，哈密顿量描述的是interlayer tunneling. 厄米性要求
 \begin{align}
@@ -577,10 +879,18 @@ Shanghai 201210, China.
 \begin{align}
 	\bm{K}_{+} = \frac{4 \pi}{3 a} \left(1, 0\right), \quad \bm{K}_{-} = \frac{4 \pi}{3 a} \left(-1, 0\right),
 \end{align}
-在每个谷附近取阶段
+在每个谷附近取截断
 \begin{align}
-	\bm{p} = \bm{K}_{j, \xi} + \bm{k}, \quad \left|\bm{q}\right| < \Lambda, \quad \Lambda a \ll 1,
+	\bm{p} = \bm{K}_{j, \xi} + \bm{k}, \quad \left|\bm{k}\right| < \Lambda, \quad \Lambda a \ll 1,
+\end{align}	
+这里需要特殊说明，和上一节中不同的是，这里我们更改了动量的符号：采用\(\bm{p }\)来表示每一层布里渊区中的动量(即对应上一节中的\(\bm{k}\))，采用\(\bm{k}\)表示相对于\(\bm{K}_{j, \xi}\)低能展开中心的小动量(对应上一节中的\(\bm{q}\))。即
+\begin{align}
+	\bm{k} = \bm{p} - \bm{K}_{j,\xi},
 \end{align}
+请注意:这里的 \(\bm{k}\) 是低能连续包络场的Fourier 动量，其取值范围仅由低能动量截断 \(\Lambda\) 决定，而并不局限于莫尔第一布里渊区。
+
+在后续建立连续哈密顿量的莫尔平移对称性后，我们将进一步应入定义在莫尔第一布里渊区中的布洛赫动量，并利用莫尔倒格矢对上述包络场动量进行重新改写，从而得到连续模型哈密顿量的平面波表示。
+
 由此，定义连续场
 \begin{align}
 	\boxed{
@@ -590,52 +900,164 @@ Shanghai 201210, China.
 又 \(\mathcal{A} = N_{0} A_{\mathrm{mlg}}\), 原子位置费米子算符的低能展开为
 \begin{align}
 	\boxed{
-		\hat{c}_{j,S, \bm{r}_{j,S}} \simeq \sqrt{A_{\mathrm{mlg}}} \sum_{\xi = \pm} e^{i \bm{K}_{j, \xi} \cdot \bm{r}_{j,S}} \hat{\psi}_{j,S, \xi} \left(r\right) \bigg|_{\bm{r} = \bm{r}_{j,S}}.
+		\hat{c}_{j,S, \bm{r}_{j,S}} \simeq \sqrt{A_{\mathrm{mlg}}} \sum_{\xi = \pm} e^{i \bm{K}_{j, \xi} \cdot \bm{r}_{j,S}} \hat{\psi}_{j,S, \xi} \left(\bm{r}\right) \bigg|_{\bm{r} = \bm{r}_{j,S}}.
 	}
 \end{align}
 (这里的近似来源于仅保留两个 valley 附近的低能 Fourier 模式，而不是来源于后续使用的 Dirac comb。对于固定子晶格的原子位置集合，Dirac comb 在保留全部原子倒格矢时是严格恒等式。) 得到有效哈密顿量为
-\begin{align}
-	\hat{H}_{\mathrm{eff}} = A_{\mathrm{mlg}} \sum_{j,j^{\prime}} \sum_{S,S^{\prime}} \sum_{\xi,\xi^{\prime}} \sum_{\bm{r}_{j,S}, \bm{r}^{\prime}_{j^{\prime}, S^{\prime}}} t_{j j^{\prime}} \left(\bm{r}_{j,S} - \bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\right) e^{-i \bm{K}_{j, \xi} \cdot \bm{r}_{j,S}} e^{i \bm{K}_{j^{\prime, \xi^{\prime}}} \cdot \bm{r}^{\prime}_{j^{\prime, S^{\prime}}} } \hat{\psi}^{\dagger}_{j, S, \xi} \left(\bm{r}_{j,S}\right)  \hat{\psi}_{j^{\prime}, S^{\prime}, \xi^{\prime}} \left(\bm{r}_{j^{\prime}, S^{\prime}}\right).
+\begin{align} \label{oefh}
+	\hat{H}_{\mathrm{eff}} = A_{\mathrm{mlg}} \sum_{j,j^{\prime}} \sum_{S,S^{\prime}} \sum_{\xi,\xi^{\prime}} \sum_{\bm{r}_{j,S}, \bm{r}^{\prime}_{j^{\prime}, S^{\prime}}} t_{j j^{\prime}} \left(\bm{r}_{j,S} - \bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\right) e^{-i \bm{K}_{j, \xi} \cdot \bm{r}_{j,S}} e^{i \bm{K}_{j^{\prime, \xi^{\prime}}} \cdot \bm{r}^{\prime}_{j^{\prime, S^{\prime}}} } \hat{\psi}^{\dagger}_{j, S, \xi} \left(\bm{r}_{j,S}\right)  \hat{\psi}_{j^{\prime}, S^{\prime}, \xi^{\prime}} \left(\bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\right).
 \end{align}
-这里我们将离散求和变成连续积分，Dirac comb为
+这里将\(\bm{r}_{j, S}\)和\(\bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\)写出
+\begin{align}
+	\begin{split}
+		\bm{r}_{j, S} \left(\bm{R}\right) & = \mathcal{R } \left(\theta_{j}\right) \left(\bm{R}+ \bm{\tau}_{S }\right) , \\
+		\bm{r}^{\prime}_{j^{\prime}, S^{\prime}} \left(\bm{R}^{\prime}\right) & = \mathcal{R } \left(\theta_{j^{\prime}}\right) \left(\bm{R}^{\prime} + \bm{\tau}_{S^{\prime}}\right).
+	\end{split}
+\end{align}
+
+我们首先将离散的原子位置求和改写成连续空间积分，对于第\(j\)层石墨烯中的固定子晶格\(S\), 其对应的Dirac comb formula是
 \begin{align}
 	\boxed{
 		\sum_{\bm{r}_{j,S}} \delta^{\left(2\right)} \left(\bm{r} - \bm{r}_{j,S}\right) = \frac{1}{A_{\mathrm{mlg}}} \sum_{\bm{G}_{j}}e^{i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}_{j,S}\right)},
 	}
 \end{align}
-这里\(\bm{G}_{j} = \mathcal{R} \left(\theta_{j}\right)\bm{G}\)是对应层的倒格矢。复式格子的Dirac comb 公式与格点的Dirac comb 公式略有不同，我们将在附录中给出证明。对于任意定义在第\(j\)层，\(S\)子晶格原子上的函数\(F\), 可以将求和\(\sum_{\bm{r}_{j,S}} F \left(\bm{r}_{j,S}\right)\)写成
+其中\(\bm{G}_{j} = \mathcal{R} \left(\theta_{j}\right)\bm{G}, \quad \bm{\tau}_{j, S} = \mathcal{R } \left(\theta_{j}\right) \bm{\tau}_{S } \)，分别为第\(j \)层石墨烯倒格矢和原胞内部的子晶格位置。复式格子的Dirac comb 公式将在附录中给出证明。
+
+对于任意定义在连续空间中，并满足积分条件的函数\(F \left(\bm{r}\right)\)，利用Dirac delta函数的筛选性质，有
 \begin{align}
-	\sum_{\bm{r}_{j,S}} F \left(\bm{r}_{j,S}\right) = \int d \bm{r} F \left(\bm{r}\right) \sum_{\bm{r}_{j,S}} \delta^{\left(2\right)} \left(\bm{r} - \bm{r}_{j,S}\right) = \frac{1}{A_{\mathrm{mlg}}} \sum_{\bm{G}_{j}} e^{-i \bm{G}_{j} \cdot \bm{\tau}_{j, S}} \int d \bm{r} e^{i \bm{G}_{j} \cdot \bm{r}} F \left(\bm{r}\right).
+	F \left(\bm{r}_{j, S}\right) = \int \operatorname{d}^{2} \bm{r}  \delta^{\left(2\right)} \left(\bm{r} - \bm{r}_{j, S }\right) F \left(\bm{r}\right).
 \end{align}
-所以连续场算符可以表示成
+因此，对第\(j\)层\(S \)子晶格上的所有原子位置求和，有
 \begin{align}
-	\sum_{\bm{r}_{j,S}} \hat{\psi}_{j,S,\xi} \left(\bm{r}_{j,S}	\right) &\simeq \frac{1}{A_{\mathrm{mlg}}} \int d \bm{r} \sum_{\bm{G}_{j}} e^{i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}_{j,S}\right)} \hat{\psi}_{j,S,\xi} \left(\bm{r}\right) \\
-	\sum_{\bm{r}^{\prime}_{j^{\prime}, S^{\prime}}} \hat{\psi}_{j^{\prime}, S^{\prime}, \xi^{\prime}} \left(\bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\right) & \simeq  \frac{1}{A_{\mathrm{mlg}}} \int d \bm{r}^{\prime} \sum_{\bm{G}^{\prime}_{j^{\prime}}} e^{-i \bm{G}^{\prime}_{j^{\prime}} \cdot \left(\bm{r}^{\prime} - \bm{\tau}^{\prime}_{j^{\prime}, S^{\prime}}\right)} \hat{\psi}_{j^{\prime}, S^{\prime}, \xi^{\prime}} \left(\bm{r}^{\prime}\right).
+	\begin{split}
+		\sum_{\bm{r}_{j,S}} F \left(\bm{r}_{j,S}\right) & = \int \operatorname{d}^{2} \bm{r} F \left(\bm{r}\right) \sum_{\bm{r}_{j,S}} \delta^{\left(2\right)} \left(\bm{r} - \bm{r}_{j,S}\right) = \frac{1}{A_{\mathrm{mlg}}} \sum_{\bm{G}_{j}} e^{-i \bm{G}_{j} \cdot \bm{\tau}_{j, S}} \int \operatorname{d}^{2} \bm{r}  e^{i \bm{G}_{j} \cdot \bm{r}} F \left(\bm{r}\right)  \\
+		&  = \frac{1}{A_{\mathrm{mlg}}}\int \operatorname{d}^{2} \bm{r} \sum_{\bm{G}_{j}} e^{i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}_{j, S}\right)} F \left(\bm{r}\right) .
+	\end{split}
 \end{align}
-这里我们采用了convention，也就是对于湮灭算符\(\hat{\psi}\), 我们设定其前面\(e\)指数上的系数是负的，也就是\(e^{-i \bm{G}^{\prime}_{j^{\prime}} \cdot \left(\bm{r}^{\prime} - \bm{\tau}^{\prime}\right)  }\)；对于产生算符\(\hat{\psi}^{\dagger}\)，我们设定其前面\(e\)指数上的系数是正的，也就是\(e^{i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}\right)}\)。之所以这里可以改变符号，是因为这里倒格矢关于反演是封闭的，也就是
+这里需要强调的是，从离散原子位置\(\bm{r}_{j, S }\)到连续空间坐标\(\bm{r}\)的转换，来源于Dirac delta函数的筛选性质，而Poisson求和公式则将晶格的离散性求和表示为倒格矢的傅立叶求和。这里并没有要求\(F \left(\bm{r}\right)\)是慢变函数。
+
+由于在上述哈密顿量中，我们需要对两个独立的实际原子位置\(\bm{r}_{j, S }, \bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\)进行求和，这里需要将上述关系推广到双变量函数\(F \left(\bm{r}, \bm{r}^{\prime}\right)\)。对于任意给定的两个原子位置，有
+\begin{align}
+	F \left(\bm{r}_{j, S } , \bm{r}^{\prime}_{j^{\prime},  S^{\prime}}\right) = \int \operatorname{d}^{2} \bm{r} \int \operatorname{d}^{2} \bm{r}^{\prime} \delta^{\left(2\right)} \left(\bm{r} - \bm{r}_{j, S }\right) \delta^{\left(2\right)} \left(\bm{r}^{\prime} - \bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\right) F \left(\bm{r},\bm{r}^{\prime}\right),
+\end{align}
+分别对两原子位置求和得到
+\begin{align}
+	\sum_{\bm{r}_{j, S },\bm{r}^{\prime}_{j^{\prime}, S^{\prime}} } F \left(\bm{r}_{j, S },\bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\right) =  \int \operatorname{d}^{2} \bm{r} \int \operatorname{d}^{2} \bm{r}^{\prime}  F \left(\bm{r},\bm{r}^{\prime}\right) \sum_{\bm{r}_{j, S }} \delta^{\left(2\right)} \left(\bm{r} - \bm{r}_{j, S }\right) \sum_{ \bm{r}^{\prime}_{j^{\prime},  S^{\prime}}} \delta^{\left(2\right)} \left(\bm{r}^{\prime} - \bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\right).
+\end{align}
+即将离散原子位置转成了连续空间坐标。
+
+由于在Poisson求和公式中，倒格子在反演操作下是封闭的，也就是\(\bm{G} \in \mathcal{L}^{*}, \, -\bm{G} \in \mathcal{L }^{*}\)(其中 \(\mathcal{L}\) 表示实空间Bravais格子，\(\mathcal{L}^{*}\)表示对应的倒格子。), 则有
 \begin{align}
 	\sum_{\bm{G}} e^{i \bm{G} \cdot \left( \bm{r} - \bm{\tau}\right)} = \sum_{\bm{G}} e^{-i \bm{G} \cdot \left( \bm{r} - \bm{\tau}\right)}.
 \end{align}
-习惯上对于产生湮灭算符取“一正一负”，是因为这与狄拉克符号的ket与bra的傅立叶变换是一致的，也就是\(e^{i \bm{k} \cdot \bm{r}} \cdots e^{i \bm{k}^{\prime} \cdot \bm{r}}\)。实际上，这里完全可以反过来进行标记，最后的物理结果并不会改变，仅仅相当于重新标记倒格矢，并且最后的转移动量保持一致。
+由此可见，对于完整的倒格矢求和，Dirac comb 公式中既可以采用正指数展开，也可以采用负指数展开
+\begin{align}
+	\boxed{
+		\begin{aligned}
+			\sum_{\bm{R} } \delta^{\left(2\right)} \left(\bm{r} - \bm{R} - \bm{\tau}\right) &= \frac{1}{A_{\mathrm{uc}}} \sum_{\bm{G}} e^{i \bm{G} \cdot \left(\bm{r} - \bm{\tau}\right)} \\
+			& = \frac{1}{A_{\mathrm{uc}}} \sum_{\bm{G}} e^{- i \bm{G} \cdot \left(\bm{r} - \bm{\tau}\right)} .
+		\end{aligned}
+	}
+\end{align}
+由于有效哈密顿量中存在两个相互独立的原子位置求和，因此可以分别选择两个Dirac comb的傅立叶展开符号。
 
-由此，连续模型的哈密顿量是
+本文采用如下 convention：对于产生算符一侧的原子位置所对应的 Dirac comb，采用正指数展开，即
+\begin{align}
+	\rho_{j, S } \left(\bm{r}\right) = \sum_{\bm{r}_{j, S }} \delta^{\left(2\right)} \left(\bm{r} - \bm{r}_{j, S }\right) = \frac{1}{A_{\mathrm{mlg}}} \sum_{\bm{G}_{j}} e^{i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}_{j, S}\right)}
+\end{align}
+对于湮灭算符一侧的原子位置所对应的 Dirac comb，采用负指数展开，即
+\begin{align}
+	\rho_{j^{\prime}, S^{\prime}} \left(\bm{r}^{\prime}\right) = \sum_{\bm{r}^{\prime}_{j^{\prime}, S^{\prime}}}\delta^{\left(2\right)} \left(\bm{r}^{\prime} - \bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\right) = \frac{1}{A_{\mathrm{mlg}}} \sum_{\bm{G }^{\prime}_{j^{\prime}}} e^{-i \bm{G }^{\prime}_{j^{\prime}} \cdot \left(\bm{r}^{\prime} - \bm{\tau}_{j^{\prime}, S^{\prime}}\right) }，
+\end{align}
+回顾\eqref{oefh}中的有效哈密顿量，在利用 Dirac delta 函数的筛选性质将离散原子位置改写为连续空间坐标之后，其中两个谷中心所对应的载波相位为：\(e^{-i \bm{K}_{j,\xi}\cdot \bm{r}} e^{i \bm{K}_{j^{\prime}, \xi^{\prime}} \cdot \bm{r}^{\prime}}\)。将Dirac comb展开所产生的相位与上述谷中心相位结合，对于产生算符这一侧，有
+\begin{align}
+	e^{i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}_{j, S }\right)} e^{-i \bm{K}_{j, \xi} \cdot \bm{r} } = e^{-i \bm{G}_{j} \cdot \bm{\tau}_{j, S }} e^{-i \left(\bm{K}_{j, \xi} - \bm{G}_{j}\right) \cdot \bm{r}},
+\end{align}
+对于湮灭算符一侧，有
+\begin{align}
+	e^{-i \bm{G}^{\prime}_{j^{\prime}} \cdot \left(\bm{r}^{\prime} - \bm{\tau}_{j^{\prime}, S^{\prime}}\right)} e^{i \bm{K}_{j^{\prime},\xi^{\prime}} \cdot \bm{r}^{\prime} } = e^{i \bm{G}^{\prime}_{j^{\prime}} \cdot \bm{\tau}_{j^{\prime}, S^{\prime}}} e^{i  \left(\bm{K}_{j^{\prime}, \xi^{\prime}} - \bm{G}^{\prime}_{j^{\prime}}\right) \cdot \bm{r}^{\prime}}.
+\end{align}
+由此，所有的指数相位可以分成两部分：与空间坐标无关的子晶格相位，\(e^{-i \bm{G}_{j} \cdot \bm{\tau}_{j, S }} e^{i \bm{G}^{\prime}_{j^{\prime}} \cdot \bm{\tau}_{j^{\prime}, S^{\prime}}} \)；与空间坐标有关的振荡相位\( e^{-i \left(\bm{K}_{j, \xi} - \bm{G}_{j}\right) \cdot \bm{r}} e^{i  \left(\bm{K}_{j^{\prime}, \xi^{\prime}} - \bm{G}^{\prime}_{j^{\prime}}\right) \cdot \bm{r}^{\prime}}\)。
+
+实际上，我们也可以采用相反的 convention，即对于产生算符一侧的 Dirac comb 采用负指数展开，而对于湮灭算符一侧的 Dirac comb 采用正指数展开。在这一convention 下， 对于产生算符一侧有：
+\begin{align}
+	e^{ - i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}_{j, S }\right)} e^{-i \bm{K}_{j, \xi} \cdot \bm{r} } = e^{i \bm{G}_{j} \cdot \bm{\tau}_{j, S }} e^{-i \left(\bm{K}_{j, \xi} + \bm{G}_{j}\right) \cdot \bm{r}},
+\end{align}
+对于湮灭算符一侧，有
+\begin{align}
+	e^{i \bm{G}^{\prime}_{j^{\prime}} \cdot \left(\bm{r}^{\prime} - \bm{\tau}_{j^{\prime}, S^{\prime}}\right)} e^{i \bm{K}_{j^{\prime},\xi^{\prime}} \cdot \bm{r}^{\prime} } = e^{ - i \bm{G}^{\prime}_{j^{\prime}} \cdot \bm{\tau}_{j^{\prime}, S^{\prime}}} e^{i  \left(\bm{K}_{j^{\prime}, \xi^{\prime}} + \bm{G}^{\prime}_{j^{\prime}}\right) \cdot \bm{r}^{\prime}}.
+\end{align}
+可以看到，改变 Dirac comb 展开中的指数符号，仅仅使子晶格相位中的倒格矢变号，并使与空间坐标有关的振荡波矢由\(\bm{K} - \bm{G}\)变成\(\bm{K} + \bm{G}\)。上述两种convention之间的对应关系为:\(\bm{G}_{j} \rightarrow - \bm{G}_{j}, \, \bm{G}^{\prime}_{j^{\prime}} \rightarrow - \bm{G}^{\prime}_{j^{\prime}} \)。由于两个倒格矢均为独立的求和指标，因此在保留全部倒格矢的情况下，两种 convention 完全等价，不会改变最终的物理结果。
+
+为了讨论实空间中的振荡行为，这里暂时省略与空间坐标无关的子晶格相位。无论采用上述哪一种 convention，都可以将产生算符和湮灭算符两侧的空间振荡相位统一组织为：\(e^{-i \bm{P } \cdot \bm{r }} e^{i \bm{P }^{\prime} \cdot \bm{r}^{\prime}}\)，区别仅仅在于振荡波矢\(\bm{P }\)和\(\bm{P }^{\prime}\)的定义。从\(\bm{P} = \bm{K}_{j, \xi} - \bm{G}_{j}, \, \bm{P }^{\prime} = \bm{K}_{j^{\prime}, \xi^{\prime}} - \bm{G}^{\prime}_{j^{\prime}}\) 变成 \(\bm{P} = \bm{K}_{j, \xi} + \bm{G}_{j}, \, \bm{P }^{\prime} = \bm{K}_{j^{\prime}, \xi^{\prime}} + \bm{G}^{\prime}_{j^{\prime}}\)。
+
+值得注意的是，在上述两种 convention 下，空间振荡相位均与连续场产生算符和湮灭算符的傅立叶展开核具有相同的指数结构。采用二维对称傅立叶归一化规范，暂时省略层指标，子晶格指标以及谷指标，连续场算符在坐标表象和动量表象之间的傅立叶变换为
+\begin{align}
+	\begin{split}
+		\hat{\psi}^{\dagger} \left(\bm{r}\right) &= \frac{1}{2 \pi} \int \operatorname{d}^{2} \bm{k} e^{-i \bm{k} \cdot \bm{r}} \hat{\psi}^{\dagger} \left(\bm{k}\right) ,\\
+		\hat{\psi} \left(\bm{r}^{\prime}\right) &= \frac{1}{2 \pi} \int \operatorname{d}^{2} \bm{k}^{\prime} e^{i \bm{k}^{\prime} \cdot \bm{r}^{\prime}} \hat{\psi} \left(\bm{k}^{\prime}\right).
+	\end{split}
+\end{align}
+也就是说，无论 Dirac comb 采用哪一种 convention，上述两侧的空间振荡相位均可以分别写成与产生算符和湮灭算符的傅立叶展开核相同的形式。
+
+但是，这种数学形式上的一致性并不意味着 Dirac comb 展开中的指数符号由连续场算符的傅立叶变换所决定。前者来源于倒格矢求和指标的选择，后者来源于连续场算符在坐标表象与动量表象之间的基底变换。 这里仅仅是在比较指数相位的数学结构，并未将连续场算符实际变换至动量表象。这里的 \(\bm{P}\) 和 \(\bm{P}^{\prime}\) 是由谷中心与原子倒格矢共同决定的空间振荡波矢，而不是连续包络场的傅立叶动量 \(\bm{k}\) 和 \(\bm{k}^{\prime}\)。
+
+在本文后续的推导中，统一采用第一种 convention，即
 \begin{align}
 	\boxed{
 		\begin{aligned}
 			\begin{split}
-				\hat{H}_{\mathrm{eff}} \simeq \frac{1}{A_{\mathrm{mlg}}} \sum_{j,j^{\prime}} \sum_{S,S^{\prime}} &\sum_{\xi,\xi^{\prime}} \sum_{\bm{G}_{j}, \bm{G}^{\prime}_{j^{\prime}}} \int d \bm{r} \int d \bm{r}^{\prime} e^{i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}_{j,S}\right)} e^{-i \bm{G}^{\prime}_{j^{\prime}} \cdot \left(\bm{r}^{\prime} - \bm{\tau}^{\prime}_{j^{\prime}, S^{\prime}}\right)} \\
+				\bm{P } &= \bm{K}_{j, \xi} - \bm{G}_{j}, \\
+				\bm{P }^{\prime} &= \bm{K}_{j^{\prime}, \xi^{\prime}} - \bm{G}^{\prime}_{j^{\prime}}.
+			\end{split}
+		\end{aligned}
+	}
+\end{align}
+这一选择仅仅是为了统一两侧空间振荡波矢的记号，不具有额外的物理含义。
+
+为了讨论实空间振荡行为，这里暂时省略与空间坐标无关的子晶格相位，采用产生算符对应正指数展开，湮灭算符对应负指数展开，两侧的动量均可以统一组织成\(\bm{K} - \bm{G}\)。为了便于后续分析哈密顿量中的空间振荡行为，可以进一步引入相对坐标：\(\bm{d } = \bm{r} - \bm{r }^{\prime}, \, \bm{r }^{\prime } = \bm{r } - \bm{d }\)，则空间振荡相位可以写成
+\begin{align}
+	e^{-i \bm{P } \cdot \bm{r }} e^{i \bm{P }^{\prime} \cdot \bm{r}^{\prime}} = e^{-i \bm{P } \cdot \bm{r }} e^{i \bm{P }^{\prime} \cdot \left(\bm{r} - \bm{d }\right)} = e^{i \left(\bm{P }^{\prime} - \bm{P }\right)\cdot \bm{r}} e^{-i \bm{P }^{\prime} \cdot \bm{d }}.
+\end{align}
+因此，可以定义空间振荡波矢，\(\bm{Q}^{j j^{\prime}}_{\xi \xi^{\prime}} = \bm{P}^{\prime} - \bm{P } = \left(\bm{K}_{j^{\prime}, \xi^{\prime}} - \bm{G}^{\prime}_{j^{\prime}} \right) - \left( \bm{K}_{j, \xi} - \bm{G}_{j}\right) \)。从而， 空间振荡相位可以分成， 整体空间坐标上的振荡 \(e^{i \bm{Q}^{j j^{\prime}}_{\xi \xi^{\prime}} \cdot \bm{r}}\)和相对坐标上的振荡\(e^{-i \left(\bm{K}_{j^{\prime}, \xi^{\prime}} - \bm{G}^{\prime}_{j^{\prime}}\right) \cdot \bm{d }}\)。
+
+在后续的推导中，我们将通过分析参考坐标 \(\bm{r}\) 上的空间振荡，建立低能连续场之间的动量匹配条件；而通过对相对坐标 \(\bm{d}\) 进行积分以及对连续包络场进行梯度展开，得到连续哈密顿量中的各阶跃迁系数。上述坐标变换和相位分解同样适用于第二种 convention，其区别仅在于相应倒格矢求和指标的重新标记。
+
+将上述两个Dirac comb的傅立叶展开带入到双变量函数的离散求和公式，有
+\begin{align}
+	\begin{split}
+		\sum_{\bm{r}_{j, S },\bm{r}^{\prime}_{j^{\prime}, S^{\prime}} } F \left(\bm{r}_{j, S },\bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\right) & = \int \operatorname{d}^{2} \bm{r}  \int \operatorname{d}^{2} \bm{r}^\prime \rho_{j, S } \left(\bm{r}\right) \rho_{j^{\prime}, S^{\prime}} \left(\bm{r}^{\prime}\right) F \left(\bm{r}, \bm{r}^{\prime}\right) \\
+		& = \frac{1}{A^{2}_{\mathrm{mlg}}} \int \operatorname{d}^{2} \bm{r}  \int \operatorname{d}^{2} \bm{r}^\prime \sum_{\bm{G}_{j}} e^{i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}_{j,S}\right)} \sum_{\bm{G}^{\prime}_{j^{\prime}}} e^{-i \bm{G}^{\prime}_{j^{\prime}} \cdot \left(\bm{r}^{\prime} - \bm{\tau}^{\prime}_{j^{\prime}, S^{\prime}}\right)}  F \left(\bm{r}, \bm{r}^{\prime}\right),
+	\end{split}
+\end{align}
+整理
+\begin{align}
+	\boxed{
+		\sum_{\bm{r}_{j, S },\bm{r}^{\prime}_{j^{\prime}, S^{\prime}} } F \left(\bm{r}_{j, S },\bm{r}^{\prime}_{j^{\prime}, S^{\prime}}\right) = \frac{1}{A^{2}_{\mathrm{mlg}}}  \sum_{\bm{G}_{j} ,\bm{G}^{\prime}_{j^{\prime}}}   \int \operatorname{d}^{2} \bm{r}  \int \operatorname{d}^{2} \bm{r}^{\prime} e^{i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}_{j,S}\right)} e^{-i \bm{G}^{\prime}_{j^{\prime}} \cdot \left(\bm{r}^{\prime} - \bm{\tau}^{\prime}_{j^{\prime}, S^{\prime}}\right)}  F \left(\bm{r}, \bm{r}^{\prime}\right).
+	}
+\end{align}
+其中\( F \left(\bm{r}, \bm{r}^{\prime}\right)\)为
+\begin{align}
+	F \left(\bm{r}, \bm{r}^{\prime}\right) = t_{j j^{\prime}} \left(\bm{r} - \bm{r}^{\prime}\right)  e^{-i \bm{K}_{j, \xi} \cdot \bm{r}} e^{i \bm{K}_{j^{\prime}, \xi^{\prime}} \cdot \bm{r}^{\prime}} \hat{\psi}^{\dagger}_{j,S,\xi} \left(\bm{r}\right) \hat{\psi}_{j^{\prime}, S^{\prime}, \xi^{\prime}} \left(\bm{r}^{\prime}\right),
+\end{align}
+由此，\eqref{oefh}中的有效哈密顿量可以整理成
+\begin{align}
+	\boxed{
+		\begin{aligned}
+			\begin{split}
+				\hat{H}_{\mathrm{eff}} \simeq \frac{1}{A_{\mathrm{mlg}}} \sum_{j,j^{\prime}} \sum_{S,S^{\prime}} &\sum_{\xi,\xi^{\prime}} \sum_{\bm{G}_{j}, \bm{G}^{\prime}_{j^{\prime}}} \int \operatorname{d}^{2} \bm{r} \int \operatorname{d}^{2} \bm{r}^{\prime} e^{i \bm{G}_{j} \cdot \left(\bm{r} - \bm{\tau}_{j,S}\right)} e^{-i \bm{G}^{\prime}_{j^{\prime}} \cdot \left(\bm{r}^{\prime} - \bm{\tau}^{\prime}_{j^{\prime}, S^{\prime}}\right)} \\
 				& t_{jj^{\prime}} \left(\bm{r} - \bm{r}^{\prime}\right) e^{-i \bm{K}_{j, \xi} \cdot \bm{r}} e^{i \bm{K}_{j^{\prime}, \xi^{\prime}} \cdot \bm{r}^{\prime}} \hat{\psi}^{\dagger}_{j,S,\xi} \left(\bm{r}\right) \hat{\psi}_{j^{\prime}, S^{\prime}, \xi^{\prime}} \left(\bm{r}^{\prime}\right).
 			\end{split}
 		\end{aligned}
 	}
 \end{align}
 
-\subsection{证明不同谷之间的解耦}
+\subsection{长波条件下的动量匹配与谷分解}
 将哈密顿量按照谷分块，
 \begin{align}
 	\hat{H}_{\mathrm{eff}} = \sum_{\xi,\xi^{\prime}} \hat{H}_{\xi \xi^{\prime}},
 \end{align}
-所以\(\xi = \xi^{\prime}\)对应intravalley的部分\(\hat{H}_{++}, \hat{H}_{--}\)，而\(\xi \neq \xi^{\prime}\)对应intravalley的部分\(\hat{H}_{+-}, \hat{H}_{-+}\)。接下来我们就要证明，在长波近似下，intravalley的部分是可以忽略的。为了分析积分中的空间振荡，定义两个原子位置之差
+记\(\xi = \xi^{\prime}\)对应intravalley的部分\(\hat{H}_{++}, \hat{H}_{--}\)，而\(\xi \neq \xi^{\prime}\)对应intervalley的部分\(\hat{H}_{+-}, \hat{H}_{-+}\)。接下来我们就要证明，在长波近似下，intervalley的部分是可以忽略的。为了分析积分中的空间振荡，定义两个原子位置之差
 \begin{align}
 	\bm{d} = \bm{r} - \bm{r}^{\prime},\quad \bm{r}^{\prime} = \bm{r} - \bm{d}.
 \end{align}
@@ -655,7 +1077,7 @@ Shanghai 201210, China.
 将子晶格相位提出，哈密顿量为
 \begin{align}
 	\begin{split}
-			\hat{H}_{\xi \xi^{\prime}} \simeq \frac{1}{A_{\mathrm{mlg}}} \sum_{j,j^{\prime}} \sum_{S,S^{\prime}} \sum_{\bm{G}_{j}, \bm{G}^{\prime}_{j^{\prime}}} e^{-i \bm{G}_{j} \cdot \bm{\tau}_{j,S}} e^{i \bm{G}^{\prime}_{j^{\prime}} \cdot \bm{\tau}^{\prime}_{j^{\prime}, S^{\prime}}} & \int d \bm{r}  \int d \bm{d} \, e^{i \bm{Q}_{\xi \xi^{\prime}}^{j j^{\prime}}  \cdot \bm{r}} e^{i \left(\bm{G}^{\prime}_{j^{\prime}} - \bm{K}_{j^{\prime}, \xi^{\prime}} \right) \cdot \bm{d}} \\
+			\hat{H}_{\xi \xi^{\prime}}= \frac{1}{A_{\mathrm{mlg}}} \sum_{j,j^{\prime}} \sum_{S,S^{\prime}} \sum_{\bm{G}_{j}, \bm{G}^{\prime}_{j^{\prime}}} e^{-i \bm{G}_{j} \cdot \bm{\tau}_{j,S}} e^{i \bm{G}^{\prime}_{j^{\prime}} \cdot \bm{\tau}^{\prime}_{j^{\prime}, S^{\prime}}} & \int \operatorname{d}^{2} \bm{r}  \int \operatorname{d}^{2} \bm{d} \, e^{i \bm{Q}_{\xi \xi^{\prime}}^{j j^{\prime}}  \cdot \bm{r}} e^{i \left(\bm{G}^{\prime}_{j^{\prime}} - \bm{K}_{j^{\prime}, \xi^{\prime}} \right) \cdot \bm{d}} \\
 			& t_{jj^{\prime}} \left(\bm{d}\right) \hat{\psi}^{\dagger}_{j,S,\xi} \left(\bm{r}\right) \hat{\psi}_{j^{\prime}, S^{\prime}, \xi^{\prime}} \left(\bm{r} - \bm{d}\right).
 	\end{split}
 \end{align}
@@ -768,7 +1190,7 @@ Shanghai 201210, China.
 	\begin{split}
 		\boxed{
 			\begin{aligned}
-				\hat{H}_{\xi \xi^{\prime}} \simeq \frac{1}{A_{\mathrm{mlg}}} \sum_{j,j^{\prime}} \sum_{S,S^{\prime}} \sum_{\bm{G}_{j}, \bm{G}^{\prime}_{j^{\prime}}} e^{-i \bm{G}_{j} \cdot \bm{\tau}_{j,S}} e^{i \bm{G}^{\prime}_{j^{\prime}} \cdot \bm{\tau}^{\prime}_{j^{\prime}, S^{\prime}}} & \int \mathrm{d} \bm{r} \int \mathrm{d} \bm{d} \, e^{i \bm{Q}_{\xi \xi^{\prime}}^{j j^{\prime}}  \cdot \bm{r}} e^{i \left(\bm{G}^{\prime}_{j^{\prime}} - \bm{K}_{j^{\prime}, \xi} \right) \cdot \bm{d}} \\
+				\hat{H}_{\xi \xi^{\prime}} \simeq \frac{1}{A_{\mathrm{mlg}}} \sum_{j,j^{\prime}} \sum_{S,S^{\prime}} \sum_{\bm{G}_{j}, \bm{G}^{\prime}_{j^{\prime}}} e^{-i \bm{G}_{j} \cdot \bm{\tau}_{j,S}} e^{i \bm{G}^{\prime}_{j^{\prime}} \cdot \bm{\tau}^{\prime}_{j^{\prime}, S^{\prime}}} & \int \operatorname{d}^{2} \bm{r} \int \operatorname{d}^{2} \bm{d} \, e^{i \bm{Q}_{\xi \xi^{\prime}}^{j j^{\prime}}  \cdot \bm{r}} e^{i \left(\bm{G}^{\prime}_{j^{\prime}} - \bm{K}_{j^{\prime}, \xi} \right) \cdot \bm{d}} \\
 				& t_{jj^{\prime}} \left(\bm{d}\right) \hat{\psi}^{\dagger}_{j,S,\xi} \left(\bm{r}\right) \hat{\psi}_{j^{\prime}, S^{\prime}, \xi} \left(\bm{r} - \bm{d}\right).
 			\end{aligned}
 		}
@@ -1074,23 +1496,41 @@ Shanghai 201210, China.
 \end{align}
 傅立叶系数为
 \begin{align}
-	c_{\bm{G}} = \frac{1}{A_{\mathrm{mlg}}} \int_{\mathrm{uc}} \rho \left(\bm{r}\right) e^{-i \bm{G} \cdot \bm{r}} = \frac{1}{A_{\mathrm{mlg}}},
+	\begin{split}
+		c_{\bm{G}} & = \frac{1}{A_{\mathrm{uc}}} \int_{\mathrm{uc}} \operatorname{d}^{2} \bm{r} \rho \left(\bm{r}\right) e^{-i \bm{G} \cdot \bm{r}}  \\
+		& = \frac{1}{A_{\mathrm{uc}}} \sum_{\bm{R}} \int_{\mathrm{uc}} \operatorname{d}^{2} \bm{r} \delta^{\left(2\right)} \left(\bm{r}- \bm{R}\right) e^{-i \bm{G} \cdot \bm{r}}  = \frac{1}{A_{\mathrm{uc}}},
+	\end{split}
 \end{align}
+这里其实省略了，在原胞内部积分后，其内部恰好包含一个格点\(\bm{R}_{0}\)，狄拉克函数积分给出
+\begin{align}
+	\int_{\mathrm{uc}} \operatorname{d}^{2} \bm{r} \delta^{\left(2\right)} \left(\bm{r}- \bm{R}\right) e^{-i \bm{G} \cdot \bm{r}} = \delta_{\bm{R}, \bm{R}_{0}} e^{-i \bm{G} \cdot \bm{R}_{0d}} = \begin{cases}
+		e^{- i \bm{G} \cdot \bm{R}_{0}}, &  \bm{R} = \bm{R}_{0} \\
+		0, & \bm{R} \neq \bm{R}_{0} .
+	\end{cases}
+\end{align}
+而对于任意的\(\bm{G }\)和\(\bm{R}_0\), 都有\(e^{-i \bm{G} \cdot \bm{R}_{0}} = 1\), 由此\(c_{\bm{G}} = 1/A_{\mathrm{uc}}\)。
+
 因为一个原胞内只贡献一个delta峰。所以有Possion 求和公式
 \begin{align}
 	\boxed{
-		\sum_{\bm{R}} \delta^{\left(2\right)} \left(\bm{r} - \bm{R}\right)	= \frac{1}{A_{\mathrm{mlg}}} \sum_{\bm{G}} e^{i \bm{G} \cdot \bm{r}}.
+		\sum_{\bm{R}} \delta^{\left(2\right)} \left(\bm{r} - \bm{R}\right)	= \frac{1}{A_{\mathrm{uc}}} \sum_{\bm{G}} e^{i \bm{G} \cdot \bm{r}}.
 	}
 \end{align}
-对于复式晶格，原胞内子晶格\(S\)的位置为\(\bm{\tau}_{S}\), 密度函数需要改写成
+
+对于复式晶格，原胞内子晶格\(S\)的位置为\(\bm{\tau}_{S}\)。该子晶格上的实际原子位置为
 \begin{align}
-	\rho_{S} \left(\bm{r}\right) = \sum_{\bm{R}} \delta^{\left(2\right)} \left(\bm{r} - \bm{R} - \bm{\tau}_{S}\right) = \rho \left(\bm{r} - \bm{\tau}_{S}\right),
+	\bm{r}_{S} = \bm{R} + \bm{\tau}_{S},
 \end{align}
-将上式中的\(\bm{r}\)替换成\(\bm{r} - \bm{\tau}_{S}\), 将\(\bm{R}\)替换成实际原子位置\(\bm{r}_{S}\)。得到
+对于固定的一套子晶格，其密度函数需要改写成
+\begin{align}
+	\rho_{S} \left(\bm{r}\right) = \sum_{\bm{r}_{S }} \delta^{\left(2\right)} \left(\bm{r} - \bm{r}_{S}\right) =  \sum_{\bm{R}} \delta^{\left(2\right)} \left(\bm{r} - \bm{R} - \bm{\tau}_{S}\right) = \rho \left(\bm{r} - \bm{\tau}_{S}\right),
+\end{align}
+将简单晶格的Poisson求和公式中的\(\bm{r}\)替换成\(\bm{r} - \bm{\tau}_{S}\)。得到
 \begin{align}
 	\boxed{
-		\sum_{\bm{r}_{S}} \delta^{\left(2\right)} \left(\bm{r} - \bm{r}_{S}\right) = \frac{1}{A_{\mathrm{mlg}}} \sum_{\bm{G}} e^{i \bm{G} \cdot \left(\bm{r} - \bm{\tau}_{S}\right)}.
+		\sum_{\bm{r}_{S}} \delta^{\left(2\right)} \left(\bm{r} - \bm{r}_{S}\right) = \frac{1}{A_{\mathrm{uc}}} \sum_{\bm{G}} e^{i \bm{G} \cdot \left(\bm{r} - \bm{\tau}_{S}\right)}.
 	}
 \end{align}
-即子晶格的平移等价于傅立叶展开中新增加的相位。
+即子晶格的平移等价于傅立叶展开中新增加的相位\(e^{- i \bm{G} \cdot \bm{\tau}_{S}}\)。这也就是傅立叶变换的平移性质，即\(f \left(\bm{r}\right) \rightarrow f \left(\bm{r} - \bm{\tau}\right) \Longleftrightarrow c_{\bm{G}} \rightarrow c_{\bm{G}} e^{-i \bm{G} \cdot \bm{\tau}} \).
+
 \end{document}
