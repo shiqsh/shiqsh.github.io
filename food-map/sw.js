@@ -1,4 +1,4 @@
-const version="sqs-map-24e6ad3999ff";
+const version="sqs-map-a0c5b8eff5ae";
 const assets=["./","./index.html","./restaurants.json","./app.js","./app.css","./fonts/SmileySans-Oblique.ttf.woff2"];
 // Cache only files inside this application. Never cache search terms or locations.
 self.addEventListener('install',e=>e.waitUntil((async()=>{

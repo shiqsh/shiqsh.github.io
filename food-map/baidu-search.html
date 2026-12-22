@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>百度地图地点检索</title>
+<script>
+"use strict";
+// The parent creates a sandbox without same-origin privileges for each request.
+// Only the query, city, browser AK and a one-use reply port cross the boundary.
+function begin(event) {
+  if (window.parent === window || event.source !== window.parent ||
+      event.origin !== new URL(location.href).origin || !event.ports[0]) return;
+  removeEventListener("message",begin);
+  const port=event.ports[0];
+  const {ak, city, keyword}=event.data;
+  function fail() { port.postMessage({error:true}); }
+  window.startSearch = () => {
+    try {
+      const sdk=window.BMap;
+      if(!sdk || window.BMAP_COORD_GCJ02 == null) return fail();
+      sdk.coordType=window.BMAP_COORD_GCJ02;
+      const search=new sdk.LocalSearch(city || "全国", {
+        pageCapacity: 20,
+        onSearchComplete(result) {
+          try {
+            const status=search.getStatus();
+            if(status === window.BMAP_STATUS_UNKNOWN_LOCATION) return port.postMessage({rows:[]});
+            if(status!==window.BMAP_STATUS_SUCCESS || !result) return fail();
+            const rows=[];
+            for(let i=0;i<Math.min(20,result.getCurrentNumPois());i++){
+              const poi=result.getPoi(i);
+              if(!poi || !poi.point) continue;
+              rows.push({name:poi.title,address:poi.address,city:poi.city || result.city || "",
+                region:poi.district || "", lat:poi.point.lat, lng:poi.point.lng,
+                tags:Array.isArray(poi.tags)?poi.tags.join(" "):""});
+            }
+            port.postMessage({rows});
+          } catch { fail(); }
+        }
+      });
+      search.search(keyword);
+    } catch { fail(); }
+  };
+  const js=document.createElement("script");
+  js.onerror=fail;
+  js.src="https://api.map.baidu.com/api?"+new URLSearchParams({v:"4.0",ak,callback:"startSearch"});
+  document.head.appendChild(js);
+}
+addEventListener("message",begin);
+</script>
+</html>
