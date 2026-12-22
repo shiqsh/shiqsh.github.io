@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>sqs 美食地图</title><body>正在打开美食地图…
+<script type="module">
+async function upgrade() {
+  const sw=navigator.serviceWorker;
+  if (!sw?.controller) return;
+  const registration=await sw.getRegistration();
+  if(!registration) return;
+  await registration.update();
+  const worker=registration.installing || registration.waiting || registration.active;
+  if(!worker || worker.state==="activated" || worker.state==="redundant") return;
+  await new Promise(resolve=>worker.addEventListener("statechange",()=>{
+    if(worker.state==="activated" || worker.state==="redundant") resolve();
+  }));
+}
+await Promise.race([upgrade().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,4000))]);
+location.replace("./"+location.search+location.hash);
+</script></body></html>
