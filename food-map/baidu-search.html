@@ -12,13 +12,22 @@ function begin(event) {
       event.origin !== new URL(location.href).origin || !event.ports[0]) return;
   removeEventListener("message",begin);
   const port=event.ports[0];
-  const {ak, city, keyword}=event.data;
+  const {ak, city, keyword, address}=event.data;
   function fail() { port.postMessage({error:true}); }
   window.startSearch = () => {
     try {
       const sdk=window.BMap;
       if(!sdk || window.BMAP_COORD_GCJ02 == null) return fail();
       sdk.coordType=window.BMAP_COORD_GCJ02;
+      // A street address may have no corresponding business listing.
+      // A geocoded point is a preview; it never counts as a verified POI.
+      if(address && city && sdk.Geocoder) {
+        new sdk.Geocoder().getPoint(keyword, point => {
+          port.postMessage({rows:point ? [{name:keyword,city,lat:point.lat,lng:point.lng,
+            region:"",tags:"",address:keyword,geocoded:true}] : []});
+        }, city);
+        return;
+      }
       const search=new sdk.LocalSearch(city || "全国", {
         pageCapacity: 20,
         onSearchComplete(result) {
