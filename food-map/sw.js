@@ -1,5 +1,5 @@
-const revision="5039d6ef985b";
-const assets=["./index.html","./restaurants.json","./app.js?v=5039d6ef985b","./app.css?v=5039d6ef985b","./fonts/SmileySans-Oblique.ttf.woff2"];
+const revision="45037d4fe3e4";
+const assets=["./index.html","./restaurants.json","./app.js?v=45037d4fe3e4","./app.css?v=45037d4fe3e4","./fonts/SmileySans-Oblique.ttf.woff2"];
 // The build provides revision and assets. Install a complete shell before switching.
 const version='sqs-map-'+revision
 self.addEventListener('install',e=>e.waitUntil((async()=>{
